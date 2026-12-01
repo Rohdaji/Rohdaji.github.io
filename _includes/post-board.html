@@ -1,0 +1,26 @@
+{% if include.posts.size > 0 %}
+<p class="board__count">글 {{ include.posts.size }}개</p>
+<div class="board">
+  <div class="board__row board__head" aria-hidden="true">
+    <span>번호</span>
+    <span>제목</span>
+    <span>작성일</span>
+  </div>
+  <ul class="board__list">
+    {% for post in include.posts %}
+    <li>
+      <a class="board__row board__link" href="{{ post.url | relative_url }}">
+        <span class="board__number" aria-hidden="true">{{ include.posts.size | minus: forloop.index0 }}</span>
+        <span class="board__post">
+          <span class="board__title">{{ post.title | escape }}</span>
+          {% if post.description %}<span class="board__summary">{{ post.description | escape }}</span>{% endif %}
+        </span>
+        <time class="board__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% else %}
+<p class="empty">아직 올린 글이 없습니다. 첫 글을 준비하고 있습니다.</p>
+{% endif %}
