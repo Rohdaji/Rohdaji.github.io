@@ -15,6 +15,16 @@ markdown: kramdown
 kramdown:
   input: GFM
   syntax_highlighter: rouge
+  # 명령어와 공격 구문이 바뀌지 않도록 따옴표와 --, ... 등을 그대로 보여줍니다.
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+  typographic_symbols:
+    hellip: "..."
+    mdash: "---"
+    ndash: "--"
+    laquo: "<<"
+    raquo: ">>"
+    laquo_space: "<< "
+    raquo_space: " >>"
 
 permalink: /blog/:title/
 

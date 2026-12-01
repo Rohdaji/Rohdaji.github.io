@@ -351,7 +351,8 @@ main:focus { outline: none; }
 
 .article__header time { display: block; margin-top: 0.75rem; font-size: 0.875rem; color: var(--grey); }
 
-.prose { font-size: 1.0625rem; line-height: 1.8; }
+/* 0x3a의 x가 곱하기 기호로 보이지 않게 합니다. */
+.prose { font-size: 1.0625rem; line-height: 1.8; font-variant-ligatures: none; }
 .prose > * + * { margin-top: 1.25rem; }
 .prose > :first-child { margin-top: 0; }
 .prose > h2 { margin-top: 3rem; font-size: clamp(1.375rem, 2.5vw, 1.5rem); }
