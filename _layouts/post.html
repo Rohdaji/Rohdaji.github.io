@@ -9,7 +9,7 @@ layout: default
   </header>
 
   <div class="prose">
-    {{ content }}
+    {{ content | replace: '<img src="../assets/', '<img src="/assets/' }}
   </div>
 
   <nav class="article__nav" aria-label="다른 글">

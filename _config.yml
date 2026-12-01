@@ -14,6 +14,8 @@ theme: null
 markdown: kramdown
 kramdown:
   input: GFM
+  # 엔터 한 번으로 줄을 바꿉니다.
+  hard_wrap: true
   syntax_highlighter: rouge
   # 명령어와 공격 구문이 바뀌지 않도록 따옴표와 --, ... 등을 그대로 보여줍니다.
   smart_quotes: ["apos", "apos", "quot", "quot"]
@@ -43,6 +45,7 @@ defaults:
 exclude:
   - README.md
   - push.sh
+  - new-post.sh
   - Gemfile
   - Gemfile.lock
   - skills-lock.json

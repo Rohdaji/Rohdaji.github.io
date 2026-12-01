@@ -1,0 +1,8 @@
+{
+  "markdown.editor.filePaste.enabled": "smart",
+  "markdown.editor.filePaste.copyIntoWorkspace": "mediaFiles",
+  "markdown.copyFiles.overwriteBehavior": "nameIncrementally",
+  "markdown.copyFiles.destination": {
+    "**/_posts/*.md": "${documentWorkspaceFolder}/assets/images/posts/${documentBaseName}/${fileName}"
+  }
+}

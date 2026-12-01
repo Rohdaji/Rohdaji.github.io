@@ -17,30 +17,30 @@ OPNsense를 직결로 연결해 관리하기보다는 스위치에 vlan 99를 �
 
 ---
 
-**\[Firewall Rules\]**<br>
-**Interface rule : MGMTNIC2** <br>
+**\[Firewall Rules\]**
+**Interface rule : MGMTNIC2**
 **Filter : 출발지 포트 (MGMTNIC network(10.10.99.0/24)로 부터), action 등 설정해주기**
 
 ![MGMTNIC2 방화벽 규칙 편집 화면](/assets/images/posts/opnsense-mgmt/02.png)
 
 ---
 
-**\[Service Dnsmasq DNS & DHCP\]** **General**<br>
-**Interface에 MGMTNIC2 추가**<br>
-**DHCP authoritative 체크 : 노트북이 예전 IP를 요청하면 바로 거절하고 새 IP를 줘서 빠름**<br>
+**\[Service Dnsmasq DNS & DHCP\]** **General**
+**Interface에 MGMTNIC2 추가**
+**DHCP authoritative 체크 : 노트북이 예전 IP를 요청하면 바로 거절하고 새 IP를 줘서 빠름**
 **나머진 기본값으로 세팅**
 
 ![Dnsmasq DNS & DHCP의 General 설정 화면](/assets/images/posts/opnsense-mgmt/03.png)
 
 ---
 
-**\[Service Dnsmasq DNS & DHCP\]** DHCP ranges<br>
-Interface : MGMTNIC2<br>
-Start address : 10.10.99.100<br>
-End address : 10.10.99.150<br>
-Subnetmask : automatic (인터페이스 설정 /24를 자동으로 따라감)<br>
-Lease time : IP 대여시간 (기본 1일)<br>
-Domain : 넣은 값이 장비 이름 뒤에 붙음(?)<br>
+**\[Service Dnsmasq DNS & DHCP\]** DHCP ranges
+Interface : MGMTNIC2
+Start address : 10.10.99.100
+End address : 10.10.99.150
+Subnetmask : automatic (인터페이스 설정 /24를 자동으로 따라감)
+Lease time : IP 대여시간 (기본 1일)
+Domain : 넣은 값이 장비 이름 뒤에 붙음(?)
 Disable HA sync : X (방화벽 두 대를 이중화 해서 쓸 때, 설정을 다른 방화벽에 자동으로 복사하는 기능)
 
 ![MGMTNIC2의 DHCP 범위 설정 화면](/assets/images/posts/opnsense-mgmt/04.png)

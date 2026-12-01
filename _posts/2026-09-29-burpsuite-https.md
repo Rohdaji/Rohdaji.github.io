@@ -9,17 +9,17 @@ HTTP와 HTTPS의 차이가 뭐냐는 질문을 곱씹어보다가 문듯 Burpsui
 
 먼저 **HTTP**와 **HTTPS**의 차이를 알고가자
 
-**HTTP**는 웹에서 클라이언트와 서버가 데이터를 주고받는 기본적인 통신 규약이다.<br>
+**HTTP**는 웹에서 클라이언트와 서버가 데이터를 주고받는 기본적인 통신 규약이다.
 80번 포트를 사용하고 모든 데이터를 암호화 되지않은 평문 상태로 전송한다. 이는 스니핑이나 중간자 공격시 세션정보나&nbsp; 중요 정보가 탈취될 수 있는 취약점이 존재한다.
 
 따라서 HTTPS 사용을 권장하는데,
 
-**HTTPS**는 기본적으로 HTTP 통신 규약을 깔고, HTTP에 SSL/TSL이라는 암호화 계층을 덧씌운 프로토콜이다. <br>
+**HTTPS**는 기본적으로 HTTP 통신 규약을 깔고, HTTP에 SSL/TSL이라는 암호화 계층을 덧씌운 프로토콜이다.
 443번 포트번호를 사용하고 데이터를 암호화 하여 전송하기 때문에 패킷이 중간에 탈취되더라도 공격자는 내용을 해독할 수 없다.
 
 Burpsuite를 수없이 사용했지만 갑자기 왜 이런 의문이 들었을까 ㅋㅋ..
 
-Burpsuite의 크로미움 브라우저를 사용하면 네트워크 요청 및 응답 패킷을 잡아 평문으로 확인이 가능하다. <br>
+Burpsuite의 크로미움 브라우저를 사용하면 네트워크 요청 및 응답 패킷을 잡아 평문으로 확인이 가능하다.
 HTTPS 요청은 데이터가 암호화되어 중간에서 패킷을 훔쳐도 해독이 불가능한것이 아닌가? 라는 생각은 지극히 정상적이다.
 
 1\. 브라우저에 프록시가 설정되어있기때문에 서버가 아니라 Burp에게 요청을 보낸다.
@@ -54,24 +54,24 @@ HTTPS 요청은 데이터가 암호화되어 중간에서 패킷을 훔쳐도 �
 -   Burp와 브라우저 사이의 키로 재 암호화해 브라우저에게 응답
 -   브라우저는 Burp와 맺은 키로 복호화&nbsp; 이때 브라우저는 구글서버에서 정상적으로 온 응답이라고 판단
 
-**\[curl -v -x http://127.0.0.1:8080 -k https://google.com\]**<br>
+**\[curl -v -x http://127.0.0.1:8080 -k https://google.com\]**
 **요청 및 응답 부분부분 해석 (전체 X 빠진부분있음)**
 
 ![Burp 프록시로 CONNECT 요청을 보내고 200 응답을 받은 curl 출력](/assets/images/posts/burpsuite-https/01.png)
 
-**\*&nbsp;&nbsp; Trying 127.0.0.1:8080... #버프에 접속**<br>
-**\> CONNECT google.com:443 HTTP/1.1 #평문으로 CONNECT 요청**<br>
+**\*&nbsp;&nbsp; Trying 127.0.0.1:8080... #버프에 접속**
+**\> CONNECT google.com:443 HTTP/1.1 #평문으로 CONNECT 요청**
 **\< HTTP/1.1 200 Connection established #터널이 열렸다는 버프의 응답**
 
 ![127.0.0.1:8080과 연결된 것을 보여주는 curl 출력](/assets/images/posts/burpsuite-https/02.png)
 
-**\* schannel: disabled automatic use of client certificate # TLS 핸드쎄이크**<br>
-**\* ALPN: curl offers http/1.1**<br>
-**\* ALPN: server did not agree on a protocol. Uses default.**<br>
+**\* schannel: disabled automatic use of client certificate # TLS 핸드쎄이크**
+**\* ALPN: curl offers http/1.1**
+**\* ALPN: server did not agree on a protocol. Uses default.**
 **\* Established connection to 127.0.0.1 (127.0.0.1 port 8080) #TLS를 맺은 상대가 구글이 아니라 Burp라는것을 확인**
 
 ![구글 서버의 301 응답 헤더가 나온 curl 출력](/assets/images/posts/burpsuite-https/03.png)
 
-**\< HTTP/1.1 301 Moved Permanently # 구글이 준 응답을 Burp가 풀었다가 다시 암호화해서 curl에 넘겨준 것**<br>
-**\< Location: https://www.google.com/**<br>
+**\< HTTP/1.1 301 Moved Permanently # 구글이 준 응답을 Burp가 풀었다가 다시 암호화해서 curl에 넘겨준 것**
+**\< Location: https://www.google.com/**
 **\< Server: gws # 실제 구글 서버가 응답한 게 맞다는 걸 알 수 있음**
