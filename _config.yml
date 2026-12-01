@@ -42,6 +42,7 @@ defaults:
 
 exclude:
   - README.md
+  - push.sh
   - Gemfile
   - Gemfile.lock
   - skills-lock.json

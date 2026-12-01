@@ -29,3 +29,15 @@ bundle exec jekyll serve
 ## 배포
 
 저장소의 Settings > Pages에서 Source를 `Deploy from a branch`로, Branch를 `main`과 `/ (root)`로 설정합니다. 이후 `main`에 푸시하면 GitHub Pages가 자동으로 빌드합니다.
+
+저장소를 새로 받았다면 아래 명령을 한 번 실행해 `git up`을 등록합니다.
+
+```sh
+git config alias.up '!sh ./push.sh'
+```
+
+이후에는 한 줄로 모든 변경을 커밋하고, 풀한 뒤 푸시합니다.
+
+```sh
+git up "커밋 메시지"
+```
