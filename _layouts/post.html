@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<article class="wrap article">
+  <header class="article__header">
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="article__summary">{{ page.description | escape }}</p>{% endif %}
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
+  </header>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  <nav class="article__nav" aria-label="다른 글">
+    {% if page.previous %}
+    <a href="{{ page.previous.url | relative_url }}"><span>이전 글</span>{{ page.previous.title | escape }}</a>
+    {% endif %}
+    {% if page.next %}
+    <a href="{{ page.next.url | relative_url }}"><span>다음 글</span>{{ page.next.title | escape }}</a>
+    {% endif %}
+    <a href="{{ '/blog/' | relative_url }}">모든 글 보기</a>
+  </nav>
+</article>

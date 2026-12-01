@@ -1,10 +1,85 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <title>Rohdaji</title>
-</head>
-<body>
-  <h1>Rohdaji</h1>
-</body>
-</html>
+---
+layout: default
+---
+<section class="hero wrap">
+  <h1 class="hero__name">{{ site.title }}</h1>
+  <div class="hero__intro">
+    <p class="hero__tagline">{{ site.tagline }}</p>
+    <div class="hero__actions">
+      <a class="button" href="#projects">프로젝트 보기</a>
+      <a class="text-link" href="{{ '/blog/' | relative_url }}">블로그 읽기</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <h2 class="section__title" id="about-title">소개</h2>
+    <div class="about">
+      {% for paragraph in site.data.profile.about %}
+      <p>{{ paragraph }}</p>
+      {% endfor %}
+      <ul class="link-row">
+        {% for link in site.data.profile.links %}
+        <li><a class="text-link" href="{{ link.url }}">{{ link.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="awards" aria-labelledby="awards-title">
+  <div class="wrap">
+    <h2 class="section__title" id="awards-title">수상</h2>
+    <ul class="awards">
+      {% for award in site.data.awards %}
+      <li class="award">
+        <p class="award__year">{{ award.year }}</p>
+        <div>
+          <h3 class="award__title">{{ award.title }}</h3>
+          <p class="award__organizer">{{ award.organizer }}</p>
+          {% if award.detail %}<p class="award__detail">{{ award.detail }}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tint" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <h2 class="section__title" id="projects-title">프로젝트</h2>
+    <div class="projects">
+      {% for project in site.data.projects %}
+      <article class="project">
+        <h3 class="project__name">{{ project.name }}</h3>
+        <div class="project__body">
+          <p>{{ project.summary }}</p>
+          {% if project.tech %}<p class="project__tech">{{ project.tech | join: ", " }}</p>{% endif %}
+          {% if project.links %}
+          <ul class="link-row">
+            {% for link in project.links %}
+            <li><a class="text-link" href="{{ link.url }}" aria-label="{{ project.name | escape }} {{ link.name | escape }}">{{ link.name }}</a></li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+        {% if project.image %}
+        <img class="project__image" src="{{ project.image | relative_url }}" alt="{{ project.image_alt | default: project.name | escape }}" loading="lazy">
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="blog" aria-labelledby="blog-title">
+  <div class="wrap">
+    <h2 class="section__title" id="blog-title">블로그</h2>
+    {% assign recent_posts = site.posts | slice: 0, 5 %}
+    {% include post-list.html posts=recent_posts %}
+    {% if site.posts.size > 5 %}
+    <p class="section__more"><a class="text-link" href="{{ '/blog/' | relative_url }}">모든 글 보기</a></p>
+    {% endif %}
+  </div>
+</section>

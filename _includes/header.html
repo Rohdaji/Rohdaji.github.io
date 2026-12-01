@@ -1,0 +1,13 @@
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="site-header__name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav aria-label="주요 메뉴">
+      <ul class="site-nav">
+        <li><a href="{{ '/#about' | relative_url }}">소개</a></li>
+        <li><a href="{{ '/#awards' | relative_url }}">수상</a></li>
+        <li><a href="{{ '/#projects' | relative_url }}">프로젝트</a></li>
+        <li><a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} aria-current="{% if page.url == '/blog/' %}page{% else %}true{% endif %}"{% endif %}>블로그</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

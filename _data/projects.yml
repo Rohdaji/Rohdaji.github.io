@@ -1,0 +1,19 @@
+# 프로젝트 섹션. 대표 프로젝트부터 적습니다.
+# tech, links, image, image_alt는 생략할 수 있습니다.
+#
+# 전체 항목 예시:
+# - name: 프로젝트 이름
+#   summary: 설명
+#   tech: [Python, Docker]
+#   image: /assets/images/project.png
+#   image_alt: 이미지에 보이는 내용
+#   links:
+#     - name: 코드 보기
+#       url: https://github.com/Rohdaji/저장소-이름
+- name: 첫 번째 프로젝트
+  summary: 어떤 문제를 풀었고 무엇을 직접 만들었는지 적어주세요. 결과를 숫자로 보여줄 수 있다면 함께 적어주세요.
+  tech: [사용 기술, 사용 기술]
+
+- name: 두 번째 프로젝트
+  summary: 프로젝트를 모르는 사람도 이해할 수 있게 한두 문장으로 설명해 주세요.
+  tech: [사용 기술]
