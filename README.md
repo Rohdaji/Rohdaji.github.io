@@ -8,6 +8,7 @@ Jekyll로 만든 개인 포트폴리오 겸 기술 블로그입니다.
 |---|---|
 | 이름, 한 줄 소개 | `_config.yml` |
 | 소개, 외부 링크 | `_data/profile.yml` |
+| 연혁 | `_data/timeline.yml` |
 | 수상 | `_data/awards.yml` |
 | 프로젝트 | `_data/projects.yml` |
 | 블로그 글 | `_posts/연도-월-일-영문-제목.md` |

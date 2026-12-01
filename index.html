@@ -31,6 +31,13 @@ layout: default
   </div>
 </section>
 
+<section class="section" id="history" aria-labelledby="history-title">
+  <div class="wrap">
+    <h2 class="section__title" id="history-title">연혁</h2>
+    {% include timeline.html %}
+  </div>
+</section>
+
 <section class="section" id="awards" aria-labelledby="awards-title">
   <div class="wrap">
     <h2 class="section__title" id="awards-title">수상</h2>
@@ -73,16 +80,5 @@ layout: default
       </article>
       {% endfor %}
     </div>
-  </div>
-</section>
-
-<section class="section" id="blog" aria-labelledby="blog-title">
-  <div class="wrap">
-    <h2 class="section__title" id="blog-title">블로그</h2>
-    {% assign recent_posts = site.posts | slice: 0, 5 %}
-    {% include post-list.html posts=recent_posts %}
-    {% if site.posts.size > 5 %}
-    <p class="section__more"><a class="text-link" href="{{ '/blog/' | relative_url }}">모든 글 보기</a></p>
-    {% endif %}
   </div>
 </section>
