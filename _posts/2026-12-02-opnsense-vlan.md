@@ -36,6 +36,7 @@ WANNIC1 network에서 Vlan10 network로 들어오는 ICMP Protocol을 모두 허
 ![alt text](/assets/images/posts/2026-12-02-opnsense-vlan/image-4.png)
 
 ---
+
 **Interface-Diagnostics-Ping**
 10.10.10.10(Wazuh server)로 방금 만든 Vlan0.10(10.10.10.1)에서 핑 테스트 결과 loss 0.0%을 확인할 수 있고, Received가 점점 늘어나는것을 보고 Ping이 정상적으로 가고있다는 것을 알 수 있다. 
 
