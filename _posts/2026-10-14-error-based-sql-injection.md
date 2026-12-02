@@ -1,6 +1,8 @@
 ---
 title: "[WEB] Error-Based SQL Injection"
 date: 2026-10-14 16:40:45 +0900
+category: Security
+tags: [Web, SQL Injection, CTF]
 ---
 
 이번에 만든 교내 CTF 문제를 풀며.

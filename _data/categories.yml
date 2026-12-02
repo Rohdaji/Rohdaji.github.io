@@ -1,0 +1,26 @@
+# 블로그 카테고리. 이 순서대로 게시판 위에 나옵니다. 글이 없는 카테고리는 숨겨집니다.
+# 글 맨 위에 category: Network 처럼 name을 적습니다.
+# 카테고리를 추가하면 blog 폴더에 같은 형식의 페이지 파일(slug.html)도 만듭니다.
+- name: Network
+  slug: network
+  description: 라우팅, 방화벽, VLAN, 실습랩
+
+- name: Cloud
+  slug: cloud
+  description: OpenStack, AWS, 컨테이너와 IaC
+
+- name: Security
+  slug: security
+  description: 보안관제, 공격·탐지 실습, CTF
+
+- name: Troubleshooting
+  slug: troubleshooting
+  description: 문제의 원인을 찾고 해결한 기록
+
+- name: Log
+  slug: log
+  description: 회고, 동아리 활동, 개인 글
+
+- name: ETC
+  slug: etc
+  description: 특강·세미나 후기와 그 밖의 글

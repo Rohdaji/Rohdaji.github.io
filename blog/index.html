@@ -4,8 +4,4 @@ title: 블로그
 description: 만들고 배운 것을 정리한 글입니다.
 permalink: /blog/
 ---
-<div class="wrap page">
-  <h1 class="page__title">{{ page.title }}</h1>
-  <p class="page__summary">{{ page.description }}</p>
-  {% include post-board.html posts=site.posts %}
-</div>
+{% include blog-list.html %}

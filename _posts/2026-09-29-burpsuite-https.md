@@ -1,6 +1,8 @@
 ---
 title: "Burpsuite와 HTTPS"
 date: 2026-09-29 19:43:31 +0900
+category: Security
+tags: [Burp Suite, HTTPS]
 ---
 
 오늘은 웹해킹의 가장 기본적인 툴인 Burpsuite와 HTTPS 통신 프로토콜에 대해 알아볼 것이다.

@@ -1,0 +1,25 @@
+{% comment %} 블로그 게시판 페이지. include.category가 있으면 그 카테고리 글만 보여줍니다. {% endcomment %}
+{% if include.category %}
+  {% assign current = site.data.categories | where: "name", include.category | first %}
+  {% assign posts = site.posts | where: "category", include.category %}
+{% else %}
+  {% assign posts = site.posts %}
+{% endif %}
+<div class="wrap page">
+  <h1 class="page__title">{% if current %}{{ current.name }}{% else %}블로그{% endif %}</h1>
+  <p class="page__summary">{% if current %}{{ current.description }}{% else %}만들고 배운 것을 정리한 글입니다.{% endif %}</p>
+
+  <nav class="categories" aria-label="블로그 카테고리">
+    <ul>
+      <li><a href="{{ '/blog/' | relative_url }}"{% unless current %} aria-current="page"{% endunless %}>전체</a></li>
+      {% for category in site.data.categories %}
+      {% assign count = site.posts | where: "category", category.name | size %}
+      {% if count > 0 or category.name == current.name %}
+      <li><a href="{{ '/blog/' | append: category.slug | append: '/' | relative_url }}"{% if category.name == current.name %} aria-current="page"{% endif %}>{{ category.name }} <span class="categories__count">{{ count }}</span></a></li>
+      {% endif %}
+      {% endfor %}
+    </ul>
+  </nav>
+
+  {% include post-board.html posts=posts show_category=include.category %}
+</div>

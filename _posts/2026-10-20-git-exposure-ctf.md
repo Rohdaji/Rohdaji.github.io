@@ -1,6 +1,8 @@
 ---
 title: "[WEB] .git"
 date: 2026-10-20 01:15:13 +0900
+category: Security
+tags: [Web, Git, CTF, Writeup]
 ---
 
 오늘은 /.git을 이용한 CTF 문제 라이트업을 작성해보려고한다.

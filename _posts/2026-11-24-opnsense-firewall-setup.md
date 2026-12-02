@@ -1,6 +1,8 @@
 ---
 title: "[OPNsense] 방화벽 세팅"
 date: 2026-11-24 14:56:53 +0900
+category: Network
+tags: [OPNsense, Firewall]
 ---
 
 26/11/23

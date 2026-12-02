@@ -12,6 +12,7 @@
       <a class="board__row board__link" href="{{ post.url | relative_url }}">
         <span class="board__number" aria-hidden="true">{{ include.posts.size | minus: forloop.index0 }}</span>
         <span class="board__post">
+          {% if post.category and include.show_category == nil %}<span class="board__category">{{ post.category }}</span>{% endif %}
           <span class="board__title">{{ post.title | escape }}</span>
           {% if post.description %}<span class="board__summary">{{ post.description | escape }}</span>{% endif %}
         </span>

@@ -1,6 +1,8 @@
 ---
 title: "[WEB] 세션 고정(Session Fixation) 취약점"
 date: 2026-09-04 14:01:26 +0900
+category: Security
+tags: [Web, Session]
 ---
 
 웹 보안을 공부하면서 다뤄지는 세션 고정 취약점의 원리와 발생 조건, 그리고 방어 기법에 대해 정리해 보려고 합니다.

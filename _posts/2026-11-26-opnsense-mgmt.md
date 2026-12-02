@@ -1,6 +1,8 @@
 ---
 title: "[OPNsense] MGMT"
 date: 2026-11-26 17:47:48 +0900
+category: Network
+tags: [OPNsense, VLAN, DHCP]
 ---
 
 OPNsense - 스위치 - 각서버들

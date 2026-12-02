@@ -1,6 +1,8 @@
 ---
 title: "[WEB] .git 2"
 date: 2026-10-21 14:13:27 +0900
+category: Security
+tags: [Web, Git, CTF, Writeup]
 ---
 
 지난 설명의 CTF 문제 라이트업 2

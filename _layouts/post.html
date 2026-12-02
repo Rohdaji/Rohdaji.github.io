@@ -3,9 +3,18 @@ layout: default
 ---
 <article class="wrap article">
   <header class="article__header">
+    {% if page.category %}
+    {% assign category = site.data.categories | where: "name", page.category | first %}
+    <a class="article__category" href="{{ '/blog/' | append: category.slug | append: '/' | relative_url }}">{{ page.category }}</a>
+    {% endif %}
     <h1>{{ page.title | escape }}</h1>
     {% if page.description %}<p class="article__summary">{{ page.description | escape }}</p>{% endif %}
     <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
+    {% if page.tags.size > 0 %}
+    <ul class="article__tags" aria-label="태그">
+      {% for tag in page.tags %}<li>#{{ tag }}</li>{% endfor %}
+    </ul>
+    {% endif %}
   </header>
 
   <div class="prose">

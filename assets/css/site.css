@@ -354,6 +354,26 @@ main:focus { outline: none; }
   border-radius: 1rem;
 }
 
+/* 블로그 카테고리 */
+.categories { margin-bottom: 2rem; }
+.categories ul { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; }
+.categories a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--black);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+.categories a:hover { border-color: var(--black); }
+.categories a[aria-current] { border-color: var(--black); background: var(--black); color: var(--white); }
+.categories__count { color: var(--grey); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.categories a[aria-current] .categories__count { color: var(--line); }
+
 /* 블로그 게시판 */
 .empty { color: var(--grey); }
 .board__count { margin-bottom: 0.75rem; color: var(--grey); font-size: 0.875rem; }
@@ -377,6 +397,7 @@ main:focus { outline: none; }
 
 .board__number,
 .board__date { color: var(--grey); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.board__category { display: block; margin-bottom: 0.125rem; color: var(--accent); font-size: 0.8125rem; font-weight: 600; }
 .board__title { display: block; font-size: 1.0625rem; font-weight: 600; line-height: 1.5; }
 .board__summary { display: block; margin-top: 0.125rem; color: var(--grey); font-size: 0.875rem; }
 
@@ -421,6 +442,19 @@ main:focus { outline: none; }
   font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
   line-height: 1.5;
 }
+
+.article__category {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.article__category:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+.article__tags { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; margin-top: 0.5rem; padding: 0; list-style: none; color: var(--grey); font-size: 0.875rem; }
 
 .article__header time { display: block; margin-top: 0.75rem; font-size: 0.875rem; color: var(--grey); }
 

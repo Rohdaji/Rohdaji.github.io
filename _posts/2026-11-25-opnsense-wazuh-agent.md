@@ -1,6 +1,8 @@
 ---
 title: "[OPNsense] Wazuh agent"
 date: 2026-11-25 18:24:08 +0900
+category: Security
+tags: [OPNsense, Wazuh]
 ---
 
 **\[Wazuh Agent 설치 및 세팅\]**

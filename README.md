@@ -21,11 +21,12 @@ Jekyll로 만든 개인 포트폴리오 겸 기술 블로그입니다.
 VS Code에서 이 저장소 폴더를 열고 터미널에 입력합니다. `git new`를 처음 쓴다면 아래 [배포](#배포)의 등록 명령을 먼저 실행합니다.
 
 ```sh
-git new 글-주소 "글 제목"
+git new 글-주소 "글 제목" 카테고리
 ```
 
-글 주소에는 영어 소문자, 숫자, `-`만 씁니다. `_posts`에 글 파일이 만들어지고 VS Code에서 열립니다.
+글 주소에는 영어 소문자, 숫자, `-`만 씁니다. 카테고리는 `_data/categories.yml`에 있는 Network, Cloud, Security, Troubleshooting, Log, ETC 중 하나를 씁니다. 대소문자는 구분하지 않습니다. `_posts`에 글 파일이 만들어지고 VS Code에서 열립니다.
 
+- 글 맨 위의 `tags: []`에 `tags: [OPNsense, VLAN]`처럼 태그를 적습니다.
 - 엔터 한 번은 줄바꿈, 두 번은 새 문단입니다.
 - 사진은 캡처한 뒤 `Ctrl+V`로 넣습니다. `assets/images/posts` 안의 글별 폴더에 저장됩니다.
 - `Ctrl+K`를 누르고 손을 뗀 뒤 `V`를 누르면 미리보기가 열립니다.
