@@ -1,8 +1,8 @@
 ---
 title: "[WEB] .git"
 date: 2026-10-20 01:15:13 +0900
-category: Security
-subcategory: WEB
+category: Project
+subcategory: SOTI CTF
 tags: [Web, Git, CTF, Writeup]
 ---
 

@@ -1,44 +1,39 @@
 # 블로그 카테고리. 이 순서대로 블로그 왼쪽 메뉴에 나옵니다.
-# 글 맨 위에 category: Network, subcategory: OPNsense 처럼 name을 적습니다.
+# 글 맨 위에 category: Study, subcategory: WEB 처럼 name을 적습니다.
 # subs가 있는 카테고리는 클릭하면 아래로 펼쳐집니다.
-# 하위 카테고리를 추가할 때는 subs 아래에 같은 들여쓰기로 name과 slug를 적습니다.
+# 하위 카테고리(과목 등)를 추가할 때는 subs 아래에 같은 들여쓰기로 name과 slug를 적습니다.
 # slug는 주소에 쓰이며 영어 소문자, 숫자, -만 씁니다.
-- name: Network
-  slug: network
-  description: 라우팅, 방화벽, VLAN, 실습랩
+- name: Project
+  slug: project
+  description: 직접 기획하고 만든 프로젝트
   subs:
-    - name: OPNsense
-      slug: opnsense
-    - name: Wazuh
-      slug: wazuh
+    - name: SOTI CTF
+      slug: soti-ctf
+    - name: SOTI 보안 인프라 구축
+      slug: soti-infra
 
-- name: Cloud
-  slug: cloud
-  description: OpenStack, AWS, 컨테이너와 IaC
-
-- name: Security
-  slug: security
-  description: 보안관제, 공격·탐지 실습, CTF
+- name: Class
+  slug: class
+  description: 우석대학교 수업 정리
   subs:
+    - name: 네트워크 보안 실습
+      slug: network-security-lab
+    - name: 웹 어플리케이션 보안
+      slug: web-application-security
+
+- name: Study
+  slug: study
+  description: 혼자 공부한 기술 정리
+  subs:
+    - name: Network
+      slug: network
+    - name: Cloud
+      slug: cloud
+    - name: Solution
+      slug: solution
     - name: WEB
       slug: web
 
-- name: Troubleshooting
-  slug: troubleshooting
-  description: 문제의 원인을 찾고 해결한 기록
-
-- name: Woosuk
-  slug: woosuk
-  description: 우석대학교 전공 과목 정리
-  # 과목을 추가하면 드롭다운으로 바뀝니다. 예:
-  # subs:
-  #   - name: 네트워크 보안
-  #     slug: network-security
-
-- name: Log
-  slug: log
-  description: 회고, 동아리 활동, 개인 글
-
-- name: ETC
-  slug: etc
-  description: 특강·세미나 후기와 그 밖의 글
+- name: Life
+  slug: life
+  description: 일상

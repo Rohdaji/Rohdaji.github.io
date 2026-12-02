@@ -1,7 +1,7 @@
 ---
 title: 이 블로그에 마크다운으로 글 쓰는 법
 description: 새 글 파일을 만드는 방법과 자주 쓰는 마크다운 문법을 정리했습니다.
-category: ETC
+category: Life
 tags: [Markdown]
 ---
 

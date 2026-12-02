@@ -13,7 +13,7 @@
   const count = root.querySelector('[data-count]');
   const board = root.querySelector('[data-board]');
   const empty = root.querySelector('[data-empty]');
-  const wide = window.matchMedia('(min-width: 56rem)');
+  const wide = window.matchMedia('(min-width: 48rem)');
   const pageTitle = document.title;
 
   function show() {

@@ -1,8 +1,8 @@
 ---
 title: "[OPNsense] 방화벽 세팅"
 date: 2026-11-24 14:56:53 +0900
-category: Network
-subcategory: OPNsense
+category: Project
+subcategory: SOTI 보안 인프라 구축
 tags: [OPNsense, Firewall]
 ---
 

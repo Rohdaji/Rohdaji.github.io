@@ -1,8 +1,8 @@
 ---
 title: "[OPNsense] Wazuh agent"
 date: 2026-11-25 18:24:08 +0900
-category: Network
-subcategory: Wazuh
+category: Project
+subcategory: SOTI 보안 인프라 구축
 tags: [OPNsense, Wazuh]
 ---
 
