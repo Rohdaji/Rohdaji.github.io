@@ -1,5 +1,5 @@
 ---
-title: "[OPNsense] VLAN Setting"
+title: "[OPNsense] VLAN Setting version1"
 date: 2026-12-02 01:41:02 +0900
 category: Project
 subcategory: SOTI 보안 인프라 구축
@@ -36,6 +36,25 @@ WANNIC1 network에서 Vlan10 network로 들어오는 ICMP Protocol을 모두 허
 ![alt text](/assets/images/posts/2026-12-02-opnsense-vlan/image-4.png)
 
 ---
+**Interface-Diagnostics-Ping**
+10.10.10.10(Wazuh server)로 방금 만든 Vlan0.10(10.10.10.1)에서 핑 테스트 결과 loss 0.0%을 확인할 수 있고, Received가 점점 늘어나는것을 보고 Ping이 정상적으로 가고있다는 것을 알 수 있다. 
 
+![alt text](/assets/images/posts/2026-12-02-opnsense-vlan/image-5.png)
+
+---
+
+**Interface-Rules**
+그 다음 SSH 연결을 위해 Rule을 설정 하자
+ICMP Rule 추가와 마찬가지로 SSH Protocol을 추가해 외부에서 들어오는 SSH 연결을 허용해 주었다.
 
 ![alt text](/assets/images/posts/2026-12-02-opnsense-vlan/image-3.png)
+
+---
+
+WAN(노트북)에서 내부 10.10.10.10까지 연결이 된 모습이다.
+
+![alt text](/assets/images/posts/2026-12-02-opnsense-vlan/image-6.png)
+
+---
+
+하지만, 이 방식은 외부에서 내부망으로 직접 연결하는 방식이게 권하진 않으나, Wazuh server에 ssh 연결을 하고 서버 세팅을하기위해서 임시조치 함
