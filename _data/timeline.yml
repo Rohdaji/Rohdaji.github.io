@@ -30,9 +30,9 @@
   items:
     - when: 2025년 9월
       title: 우리은행 우리콘 우수상
-    - when: 2026년
-      title: 우리은행 우리콘 참가
-    - when: 2026년
+    - when: 2026년 5월
+      title: 2026년 상반기 전북 유관기관 합동 모의 해킹 참여
+    - when: 2026년 11월
       title: 제2회 SOTIF CTF 대회 개최
     - when: 현재
       title: OPNsense·VLAN 기반 OpenStack 클라우드와 XDR 보안관제 환경 구축
