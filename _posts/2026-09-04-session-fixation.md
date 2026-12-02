@@ -2,6 +2,7 @@
 title: "[WEB] 세션 고정(Session Fixation) 취약점"
 date: 2026-09-04 14:01:26 +0900
 category: Security
+subcategory: WEB
 tags: [Web, Session]
 ---
 

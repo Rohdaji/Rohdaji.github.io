@@ -1,25 +1,47 @@
-{% comment %} 블로그 게시판 페이지. include.category가 있으면 그 카테고리 글만 보여줍니다. {% endcomment %}
-{% if include.category %}
-  {% assign current = site.data.categories | where: "name", include.category | first %}
-  {% assign posts = site.posts | where: "category", include.category %}
-{% else %}
-  {% assign posts = site.posts %}
-{% endif %}
+{% comment %}
+블로그 게시판 페이지. 왼쪽 메뉴를 누르면 assets/js/blog.js가 해당 카테고리 글만 보여줍니다.
+자바스크립트가 꺼져 있으면 모든 글이 보입니다.
+{% endcomment %}
+{% assign all_description = "만들고 배운 것을 정리한 글입니다." %}
 <div class="wrap page">
-  <h1 class="page__title">{% if current %}{{ current.name }}{% else %}블로그{% endif %}</h1>
-  <p class="page__summary">{% if current %}{{ current.description }}{% else %}만들고 배운 것을 정리한 글입니다.{% endif %}</p>
+  <h1 class="page__title">블로그</h1>
 
-  <nav class="categories" aria-label="블로그 카테고리">
-    <ul>
-      <li><a href="{{ '/blog/' | relative_url }}"{% unless current %} aria-current="page"{% endunless %}>전체</a></li>
-      {% for category in site.data.categories %}
-      {% assign count = site.posts | where: "category", category.name | size %}
-      {% if count > 0 or category.name == current.name %}
-      <li><a href="{{ '/blog/' | append: category.slug | append: '/' | relative_url }}"{% if category.name == current.name %} aria-current="page"{% endif %}>{{ category.name }} <span class="categories__count">{{ count }}</span></a></li>
-      {% endif %}
-      {% endfor %}
-    </ul>
-  </nav>
+  <div class="blog-layout" data-blog>
+    <details class="blog-nav" open>
+      <summary class="blog-nav__toggle">카테고리 <span class="blog-nav__selected" data-current-name>전체</span></summary>
+      <nav aria-label="블로그 카테고리">
+        <ul class="blog-nav__list">
+          <li><a class="blog-nav__link" href="{{ '/blog/' | relative_url }}" data-filter data-category="" data-sub="" data-title="전체 글" data-description="{{ all_description }}">전체 <span class="blog-nav__count">{{ site.posts.size }}</span></a></li>
+          {% for category in site.data.categories %}
+          {% assign category_posts = site.posts | where: "category", category.name %}
+          {% capture category_url %}{{ '/blog/' | relative_url }}?category={{ category.slug }}{% endcapture %}
+          {% if category.subs.size > 0 %}
+          <li>
+            <details class="blog-nav__group">
+              <summary class="blog-nav__link">{{ category.name }} <span class="blog-nav__count">{{ category_posts.size }}</span></summary>
+              <ul class="blog-nav__subs">
+                <li><a class="blog-nav__link" href="{{ category_url }}" data-filter data-category="{{ category.slug }}" data-sub="" data-title="{{ category.name }}" data-description="{{ category.description | escape }}">{{ category.name }} 전체 <span class="blog-nav__count">{{ category_posts.size }}</span></a></li>
+                {% for sub in category.subs %}
+                {% assign sub_count = category_posts | where: "subcategory", sub.name | size %}
+                <li><a class="blog-nav__link" href="{{ category_url }}&amp;sub={{ sub.slug }}" data-filter data-category="{{ category.slug }}" data-sub="{{ sub.slug }}" data-title="{{ category.name }} / {{ sub.name }}" data-description="{{ sub.description | default: category.description | escape }}">{{ sub.name }} <span class="blog-nav__count">{{ sub_count }}</span></a></li>
+                {% endfor %}
+              </ul>
+            </details>
+          </li>
+          {% else %}
+          <li><a class="blog-nav__link" href="{{ category_url }}" data-filter data-category="{{ category.slug }}" data-sub="" data-title="{{ category.name }}" data-description="{{ category.description | escape }}">{{ category.name }} <span class="blog-nav__count">{{ category_posts.size }}</span></a></li>
+          {% endif %}
+          {% endfor %}
+        </ul>
+      </nav>
+    </details>
 
-  {% include post-board.html posts=posts show_category=include.category %}
+    <div class="blog-main">
+      <h2 class="blog-main__title" data-current-title>전체 글</h2>
+      <p class="blog-main__summary" data-current-description>{{ all_description }}</p>
+      {% include post-board.html posts=site.posts %}
+      <p class="empty" data-empty hidden>이 카테고리에는 아직 글이 없습니다.</p>
+    </div>
+  </div>
 </div>
+<script src="{{ '/assets/js/blog.js' | relative_url }}" defer></script>

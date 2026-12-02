@@ -2,6 +2,7 @@
 title: "[OPNsense] MGMT"
 date: 2026-11-26 17:47:48 +0900
 category: Network
+subcategory: OPNsense
 tags: [OPNsense, VLAN, DHCP]
 ---
 

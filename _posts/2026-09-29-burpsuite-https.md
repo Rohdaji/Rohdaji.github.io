@@ -2,6 +2,7 @@
 title: "Burpsuite와 HTTPS"
 date: 2026-09-29 19:43:31 +0900
 category: Security
+subcategory: WEB
 tags: [Burp Suite, HTTPS]
 ---
 

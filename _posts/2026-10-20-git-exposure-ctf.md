@@ -2,6 +2,7 @@
 title: "[WEB] .git"
 date: 2026-10-20 01:15:13 +0900
 category: Security
+subcategory: WEB
 tags: [Web, Git, CTF, Writeup]
 ---
 

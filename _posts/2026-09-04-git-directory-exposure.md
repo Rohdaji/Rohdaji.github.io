@@ -2,6 +2,7 @@
 title: "[WEB] .git 디렉터리 노출 취약점 및 소스코드 복원 원리"
 date: 2026-09-04 14:36:05 +0900
 category: Security
+subcategory: WEB
 tags: [Web, Git]
 ---
 

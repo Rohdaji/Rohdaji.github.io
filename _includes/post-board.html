@@ -1,6 +1,6 @@
 {% if include.posts.size > 0 %}
-<p class="board__count">글 {{ include.posts.size }}개</p>
-<div class="board">
+<p class="board__count" data-count>글 {{ include.posts.size }}개</p>
+<div class="board" data-board>
   <div class="board__row board__head" aria-hidden="true">
     <span>번호</span>
     <span>제목</span>
@@ -8,11 +8,13 @@
   </div>
   <ul class="board__list">
     {% for post in include.posts %}
-    <li>
+    {% assign post_category = site.data.categories | where: "name", post.category | first %}
+    {% assign post_sub = post_category.subs | where: "name", post.subcategory | first %}
+    <li data-post data-category="{{ post_category.slug }}" data-sub="{{ post_sub.slug }}">
       <a class="board__row board__link" href="{{ post.url | relative_url }}">
-        <span class="board__number" aria-hidden="true">{{ include.posts.size | minus: forloop.index0 }}</span>
+        <span class="board__number" aria-hidden="true" data-number>{{ include.posts.size | minus: forloop.index0 }}</span>
         <span class="board__post">
-          {% if post.category and include.show_category == nil %}<span class="board__category">{{ post.category }}</span>{% endif %}
+          {% if post.category %}<span class="board__category">{{ post.category }}{% if post.subcategory %} / {{ post.subcategory }}{% endif %}</span>{% endif %}
           <span class="board__title">{{ post.title | escape }}</span>
           {% if post.description %}<span class="board__summary">{{ post.description | escape }}</span>{% endif %}
         </span>

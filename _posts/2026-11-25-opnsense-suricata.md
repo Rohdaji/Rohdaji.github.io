@@ -1,7 +1,8 @@
 ---
 title: "[OPNsense] Suricata"
 date: 2026-11-25 18:06:55 +0900
-category: Security
+category: Network
+subcategory: OPNsense
 tags: [OPNsense, Suricata]
 ---
 

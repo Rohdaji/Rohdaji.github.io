@@ -21,10 +21,10 @@ Jekyll로 만든 개인 포트폴리오 겸 기술 블로그입니다.
 VS Code에서 이 저장소 폴더를 열고 터미널에 입력합니다. `git new`를 처음 쓴다면 아래 [배포](#배포)의 등록 명령을 먼저 실행합니다.
 
 ```sh
-git new 글-주소 "글 제목" 카테고리
+git new 글-주소 "글 제목" 카테고리 하위-카테고리
 ```
 
-글 주소에는 영어 소문자, 숫자, `-`만 씁니다. 카테고리는 `_data/categories.yml`에 있는 Network, Cloud, Security, Troubleshooting, Log, ETC 중 하나를 씁니다. 대소문자는 구분하지 않습니다. `_posts`에 글 파일이 만들어지고 VS Code에서 열립니다.
+글 주소에는 영어 소문자, 숫자, `-`만 씁니다. 카테고리와 하위 카테고리(OPNsense, WEB 등)는 `_data/categories.yml`에 있는 이름을 쓰고, 대소문자는 구분하지 않습니다. 하위 카테고리가 없으면 생략합니다. 새 하위 카테고리나 과목은 `_data/categories.yml`에 먼저 추가합니다. `_posts`에 글 파일이 만들어지고 VS Code에서 열립니다.
 
 - 글 맨 위의 `tags: []`에 `tags: [OPNsense, VLAN]`처럼 태그를 적습니다.
 - 엔터 한 번은 줄바꿈, 두 번은 새 문단입니다.

@@ -1,7 +1,8 @@
 ---
 title: "[OPNsense] Wazuh agent"
 date: 2026-11-25 18:24:08 +0900
-category: Security
+category: Network
+subcategory: Wazuh
 tags: [OPNsense, Wazuh]
 ---
 

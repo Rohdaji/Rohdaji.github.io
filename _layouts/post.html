@@ -5,7 +5,11 @@ layout: default
   <header class="article__header">
     {% if page.category %}
     {% assign category = site.data.categories | where: "name", page.category | first %}
-    <a class="article__category" href="{{ '/blog/' | append: category.slug | append: '/' | relative_url }}">{{ page.category }}</a>
+    {% assign sub = category.subs | where: "name", page.subcategory | first %}
+    <p class="article__category">
+      <a href="{{ '/blog/' | relative_url }}?category={{ category.slug }}">{{ page.category }}</a>
+      {% if sub %}<span aria-hidden="true">/</span> <a href="{{ '/blog/' | relative_url }}?category={{ category.slug }}&amp;sub={{ sub.slug }}">{{ sub.name }}</a>{% endif %}
+    </p>
     {% endif %}
     <h1>{{ page.title | escape }}</h1>
     {% if page.description %}<p class="article__summary">{{ page.description | escape }}</p>{% endif %}
