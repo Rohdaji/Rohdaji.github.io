@@ -16,7 +16,7 @@
   end: "2022-12"
   when: 2022년 4월 ~ 12월
 
-- title: 군 복무
+- title: 군 복무(정보보호병)
   type: life
   start: "2023-02"
   end: "2024-08"
@@ -35,4 +35,4 @@
     - when: 2026년
       title: 제2회 SOTIF CTF 대회 개최
     - when: 현재
-      title: 동아리 인프라 구축
+      title: OPNsense·VLAN 기반 OpenStack 클라우드와 XDR 보안관제 환경 구축
