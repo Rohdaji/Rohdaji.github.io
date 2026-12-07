@@ -1,43 +1,33 @@
-{% comment %} 한 달이 한 칸입니다. 첫 항목의 연도 1월부터 올해 12월까지 칸을 나눕니다. {% endcomment %}
-{% assign entries = site.data.timeline %}
-{% assign first_year = entries.first.start | slice: 0, 4 | plus: 0 %}
-{% assign this_year = site.time | date: "%Y" | plus: 0 %}
-{% assign this_month = site.time | date: "%m" | plus: 0 %}
-{% assign year_count = this_year | minus: first_year | plus: 1 %}
-{% assign month_count = year_count | times: 12 %}
-<div class="timeline" style="--months: {{ month_count }}">
-  <div class="timeline__scale" aria-hidden="true">
-    <span class="timeline__trunk"></span>
-    {% for year in (first_year..this_year) %}
-    <span class="timeline__year" style="--start: {{ forloop.index0 | times: 12 | plus: 1 }}">{{ year }}</span>
-    {% endfor %}
-  </div>
-  <ol class="timeline__list">
-    {% for entry in entries %}
-    {% assign year = entry.start | slice: 0, 4 | plus: 0 %}
-    {% assign month = entry.start | slice: 5, 2 | plus: 0 %}
-    {% assign start = year | minus: first_year | times: 12 | plus: month %}
-    {% if entry.end == "now" %}
-      {% assign end = this_year | minus: first_year | times: 12 | plus: this_month | plus: 1 %}
-    {% elsif entry.end %}
-      {% assign end_year = entry.end | slice: 0, 4 | plus: 0 %}
-      {% assign end_month = entry.end | slice: 5, 2 | plus: 0 %}
-      {% assign end = end_year | minus: first_year | times: 12 | plus: end_month | plus: 1 %}
-    {% endif %}
-    <li class="timeline__entry timeline__entry--{{ entry.type }}{% if entry.end %} timeline__entry--period{% endif %}" style="--start: {{ start }}{% if entry.end %}; --end: {{ end }}{% endif %}">
-      <span class="timeline__mark" aria-hidden="true"></span>
-      <div class="timeline__branch">
-        <h3 class="timeline__title">{{ entry.title }}</h3>
-        <p class="timeline__when">{{ entry.when }}</p>
-        {% if entry.items %}
-        <ul class="timeline__items">
-          {% for item in entry.items %}
-          <li><span class="timeline__when">{{ item.when }}</span> <span>{{ item.title }}</span></li>
-          {% endfor %}
-        </ul>
-        {% endif %}
-      </div>
-    </li>
-    {% endfor %}
-  </ol>
+{% comment %}
+연혁. start 날짜 순으로 정렬해 연도별로 묶습니다. 항목이 늘어나면 아래로 이어집니다.
+기간 항목(end가 있는 항목)은 when에 적은 기간을 함께 보여줍니다.
+{% endcomment %}
+{% assign entries = site.data.timeline | sort: "start" %}
+{% assign years = entries | group_by_exp: "entry", "entry.start | slice: 0, 4" %}
+<div class="history">
+  {% for year in years %}
+  <section class="history__year" aria-labelledby="history-{{ year.name }}">
+    <h3 class="history__year-title" id="history-{{ year.name }}">{{ year.name }}</h3>
+    <ol class="history__list">
+      {% for entry in year.items %}
+      {% assign month = entry.start | slice: 5, 2 | plus: 0 %}
+      {% capture single_month %}{{ year.name }}년 {{ month }}월{% endcapture %}
+      <li class="history__entry history__entry--{{ entry.type | default: 'other' }}">
+        <span class="history__month">{{ month }}월</span>
+        <div class="history__body">
+          <h4 class="history__title">{{ entry.title }}</h4>
+          {% if entry.when and entry.when != single_month %}<p class="history__when">{{ entry.when }}</p>{% endif %}
+          {% if entry.items %}
+          <ul class="history__items">
+            {% for item in entry.items %}
+            <li><span class="history__when">{{ item.when }}</span> {{ item.title }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
 </div>
