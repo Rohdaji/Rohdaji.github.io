@@ -1,7 +1,7 @@
 # 사이트 기본 정보. 이 파일을 바꾸면 로컬 서버를 다시 시작해야 합니다.
 title: Rohdaji
-tagline: 만들고 배운 것을 기록합니다.
-description: Rohdaji의 포트폴리오와 기술 블로그
+tagline: 저의 모든것을 기록해보겠습니다.
+description: Rohdaji의 포트폴리오와 기술&일상 블로그
 url: https://rohdaji.github.io
 baseurl: ""
 repository: Rohdaji/Rohdaji.github.io
