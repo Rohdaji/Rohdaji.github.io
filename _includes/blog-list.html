@@ -40,6 +40,7 @@
       <h2 class="blog-main__title" data-current-title>전체 글</h2>
       <p class="blog-main__summary" data-current-description>{{ all_description }}</p>
       {% include post-board.html posts=site.posts %}
+      <nav class="pager" aria-label="페이지" data-pager hidden></nav>
       <p class="empty" data-empty hidden>이 카테고리에는 아직 글이 없습니다.</p>
     </div>
   </div>

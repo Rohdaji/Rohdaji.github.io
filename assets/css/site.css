@@ -445,6 +445,20 @@ summary.blog-nav__link::after {
 .board__title { display: block; font-size: 1.125rem; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; }
 .board__summary { display: block; margin-top: 0.25rem; color: #6e6e73; font-size: 0.9375rem; }
 
+/* 블로그 페이지 번호 */
+.pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.375rem; margin-top: 2rem; }
+.pager[hidden] { display: none; }
+.pager__item {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 2.5rem; height: 2.5rem; padding: 0 0.5rem;
+  border: 1px solid #d2d2d7; border-radius: 0.5rem;
+  color: inherit; font-size: 0.9375rem; font-variant-numeric: tabular-nums; text-decoration: none;
+}
+.pager__item--step { padding: 0 0.875rem; }
+a.pager__item:hover { border-color: var(--accent); color: var(--accent); }
+.pager__item[aria-current="page"] { border-color: var(--accent); background: var(--accent); color: var(--white); }
+.pager__item[aria-disabled="true"] { color: #c7c7cc; border-color: #e5e5ea; }
+
 /* 일반 페이지 */
 .page {
   padding-block: clamp(2.5rem, 6vw, 4.5rem) var(--section-space);
