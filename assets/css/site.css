@@ -272,6 +272,9 @@ main:focus { outline: none; }
 .history__items li + li { margin-top: 0.25rem; }
 .history__items .history__when { margin-right: 0.5rem; }
 
+/* 연혁 타이핑 효과: 아직 차례가 오지 않은 항목은 숨깁니다. */
+.history .is-hidden { visibility: hidden; }
+
 @media (max-width: 40rem) {
   .history__year { grid-template-columns: minmax(0, 1fr); }
   .history__year-title { margin-bottom: 0.75rem; }
