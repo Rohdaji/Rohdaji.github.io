@@ -15,6 +15,9 @@
   start: "2022-04"
   end: "2022-12"
   when: 2022년 4월 ~ 12월
+  items:
+    - when: 2022년 6월
+      title: 2022 우석대학교 컴퓨팅사고 대회 우수상
 
 - title: 군 복무(정보보호병)
   type: life
@@ -34,13 +37,20 @@
   end: "2025-9"
   when: 2025년 9월
 
+- title: 2026년 상반기 전북 유관기관 합동 모의해킹 참여
+  type: awards
+  start: "2025-05"
+  end: "2025-5"
+  when: 2025년 5월
 
-  items:
-    - when: 2025년 9월
-      title: 2026년 제 5회우리은행 우리콘 우수상
-    - when: 2026년 5월
-      title: 2026년 상반기 전북 유관기관 합동 모의 해킹 참여
-    - when: 2026년 11월
-      title: 제2회 SOTIF CTF 대회 개최
-    - when: 현재
-      title: OPNsense·VLAN 기반 OpenStack 클라우드와 XDR 보안관제 환경 구축
+- title: 제2회 SOTIF 동아리 CTF 대회 개최
+  type: awards
+  start: "2026-11"
+  end: "2026-11"
+  when: 2026년 11월
+
+- title: OPNsense·VLAN 기반 OpenStack 클라우드와 XDR 보안관제 환경 구축
+  type: awards
+  start: "2026-12"
+  end: "2026-12"
+  when: 2026년 12월
