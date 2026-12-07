@@ -207,8 +207,9 @@ sudo apt update
 sudo apt install -y apache2 bind9 bind9utils dnsutils postfix dovecot-pop3d dovecot-imapd
 ```
 
-### ③ DNS 서버 설정 (`BIND9`)
+### ③ DNS 서버 설정 (`BIND9`) *선택사항
 **1) DNS 옵션 설정 (`/etc/bind/named.conf.options`)**
+
 ```bash
 sudo tee /etc/bind/named.conf.options > /dev/null <<'EOF'
 options {

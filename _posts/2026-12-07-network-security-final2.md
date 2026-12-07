@@ -12,7 +12,7 @@ tags: [Network,UTM]
 
 ![](/assets/images/posts/network-security/41.png)
 
-칼리 IP : 200.200.200.1/24 로 세팅되어있음
+칼리 IP : 100.100.100.1/24 로 세팅되어있음
 
 <table>
 <tr>
@@ -114,3 +114,157 @@ VPCS(inside) → Kali 핑 테스트
 Kali에서 tcpdump로 ICMP의 출발지 IP를 확인했을때 200.200.200.1 인걸 확인할 수 있다.
 
 ![](/assets/images/posts/network-security/56.png)
+
+DNAT 설정하기
+
+이전에 외부에서 방화벽 외부로 들어오는 모든 요청에 대해서 허용을 해줬다. DNAT설정을 해주면 자동방화벽설정 체크를 통해서 해당 서비스는 따로 firewall 정책을 안줘도 되지만 일단 모든 요청에 대해 허용을 해놓았다.
+
+![alt text](/assets/images/posts/2026-12-07-network-security-final2/image-1.png)
+
+21,22,80 포트로 들어오는 요청을 Mainserver로 가게 NAT설정을 해주었다.
+
+![alt text](/assets/images/posts/2026-12-07-network-security-final2/image.png)
+
+Kali에서 Mainserver까지 http, ftp, ssh 연결이 잘 되는 모습이다.
+
+![alt text](/assets/images/posts/2026-12-07-network-security-final2/image-3.png)
+![alt text](/assets/images/posts/2026-12-07-network-security-final2/image-4.png)
+![alt text](/assets/images/posts/2026-12-07-network-security-final2/image-2.png)
+
+이제 3대 서버를 구축해보자
+
+1.호스트 네임 설정
+```bash
+sudo su
+hostnamectl set-hostname mail.victim.kr (Sendmail은 설치할 때 FQDN 호스트네임을 확인하기에 호스트네임을 먼저 정해두는것이 좋다)
+nano /etc/hosts
+200.200.200.1 mail.victim.kr mail < 추가
+```
+
+2.패키지 설치
+```bash
+apt update
+apt -y install bind9 bind9-utils apache2 sendmail sendmail-cf dovecot-imapd dovecot-pop3d mailutils
+```
+
+3.DNS설정(Bind9)
+3-1. 옵션 설정
+```bash
+cd /etc/bind
+nano named.conf.options
+options {
+    directory "/var/cache/bind";
+    dnssec-validation no;      // auto → no
+    recursion yes;
+    allow-query { any; };
+    listen-on-v6 { any; };
+};
+```
+
+3-2. 존 선언
+
+```bash
+nano named.conf.default-zones
+zone "victim.kr" {
+    type master;
+    file "/etc/bind/victim.kr.zone";
+};
+
+```
+3-3. 존 파일 작성
+```bash
+cp db.local victim.kr.zone
+nano victim.kr.zone
+$TTL    604800
+@       IN      SOA     ns.victim.kr. root.victim.kr. (
+                        2026120701  ; Serial (수정할 때마다 +1)
+                        604800      ; Refresh
+                        86400       ; Retry
+                        2419200     ; Expire
+                        604800 )    ; Negative Cache TTL
+;
+@       IN      NS      ns.victim.kr.
+@       IN      A       200.200.200.1
+@       IN      MX  10  mail.victim.kr.
+ns      IN      A       200.200.200.1
+www     IN      A       200.200.200.1
+mail    IN      A       200.200.200.1
+```
+
+3-4. 문법 검사 및 재시작
+```bash
+named-checkconf
+named-checkzone victim.kr /etc/bind/victim.kr.zone 
+systemctl restart named
+systemctl enable named
+dig @localhost www.victim.kr +short 
+dig @localhost victim.kr MX +short
+```
+4.메일 송신 서버(Sendmail)
+4-1.수신 도메인 등록
+```bash
+nano /etc/mail/local-host-names
+mail.victim.kr
+victim.kr
+```
+4-2.sendmail.cf 수정
+```bash
+nano /etc/mail/sendmail.cf
+- Ctrl+W로 Cwlocalhost를 검색해서 Cwvictim.kr로 바꾸기
+- Ctrl+W로 Addr=127.0.0.1을 검색해서, 두 줄 모두에서 , Addr=127.0.0.1 부분을 지우기 외부 접속을 받기 위해서
+(위 과정 명령어 버전)
+sed -i 's/^Cwlocalhost$/Cwvictim.kr/' /etc/mail/sendmail.cf
+sed -i 's/, *Addr=127\.0\.0\.1//' /etc/mail/sendmail.cf
+grep -n "DaemonPortOptions\|^Cw" /etc/mail/sendmail.cf 
+```
+
+4-3.릴레이 허용
+```bash
+echo "victim.kr    RELAY" >> /etc/mail/access
+makemap hash /etc/mail/access < /etc/mail/access
+```
+
+5.메일 수신 서버(dovecot)
+5-1. dovecot.conf
+```bash
+nano /etc/dovecot/dovecot.conf
+listen = *
+base_dir = /var/run/dovecot/
+disable_plaintext_auth = no
+```
+
+5-2. 10-mail.conf
+```bash
+nano /etc/dovecot/conf.d/10-mail.conf
+mail_access_groups = mail
+lock_method = fcntl
+```
+
+6.서비스 재시작 및 포트 확인
+```bash
+systemctl restart sendmail dovecot
+systemctl enable sendmail dovecot
+ss -tlnp | grep -E ':(25|53|80|110|143)\b'
+```
+
+6-1. 테스트 계정 생성 및 로컬 메일 테스트 
+```bash
+adduser user1
+adduser user2
+echo "test mail" | mail -s "hello" user1@victim.kr
+ls -l /var/mail/        # user1 파일이 생기면 성공
+```
+
+8.Sophos UTM DNAT 및 방화벽 추가
+DNS(53), SMTP, POP3, IMAP 
+
+9.kali 클라이언트 설정
+```bash
+apt update
+apt -y install thunderbird
+apt -y install evolutuon
+echo "nameserver 200.200.200.1" > /etc/resolv.conf
+dig www.victim.kr +short
+nslookup mail.victim.kr
+firefox http://www.victim.kr &
+```
