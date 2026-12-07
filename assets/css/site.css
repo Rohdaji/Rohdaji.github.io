@@ -280,26 +280,31 @@ main:focus { outline: none; }
   .history__year-title { margin-bottom: 0.75rem; }
 }
 
-/* 수상 */
-.awards { padding: 0; list-style: none; }
+/* 자격증 · 교육: 날짜, 이름, 발급 기관을 한 줄씩 얇은 선으로 나눕니다. */
+.credentials { --soft: #6e6e73; --hairline: #d2d2d7; max-width: 52rem; }
+.credentials__group { margin: 0 0 0.75rem; font-size: 1.0625rem; font-weight: 700; }
+.credentials__list + .credentials__group { margin-top: 2.5rem; }
+.credentials__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hairline); }
 
-.award {
+.credentials__item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-  gap: 1.5rem;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--hairline);
 }
-.award + .award { margin-top: clamp(1.75rem, 3vw, 2.25rem); }
+.credentials__date,
+.credentials__issuer { color: var(--soft); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.credentials__name { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; }
+.credentials__name a { color: inherit; text-decoration-color: var(--hairline); text-underline-offset: 0.25em; }
+.credentials__name a:hover { color: var(--accent); }
+.credentials__detail { margin-left: 0.5rem; color: var(--soft); font-size: 0.875rem; font-weight: 400; }
 
-.award__year,
-.award__title {
-  font-size: clamp(1.125rem, 1.8vw, 1.25rem);
-  line-height: 1.35;
-  letter-spacing: -0.025em;
+@media (max-width: 40rem) {
+  .credentials__item { grid-template-columns: 4.5rem minmax(0, 1fr); }
+  .credentials__issuer { grid-column: 2; font-size: 0.875rem; }
 }
-.award__year { color: var(--grey); font-variant-numeric: tabular-nums; }
-.award__title { font-weight: 700; }
-.award__organizer { margin-top: 0.25rem; color: var(--grey); }
-.award__detail { max-width: 38rem; margin-top: 0.5rem; }
 
 /* 프로젝트 */
 .projects { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
@@ -587,7 +592,6 @@ summary.blog-nav__link::after {
 
 @media (max-width: 44rem) {
   .project { grid-template-columns: minmax(0, 1fr); }
-  .award { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
   .board__row { grid-template-columns: minmax(0, 1fr); }
 }
 

@@ -1,0 +1,43 @@
+# 자격증 · 교육 섹션. 순서는 상관없습니다. 최근 날짜부터 보여줍니다.
+# date: 합격일 또는 수료일. detail에 점수 등을 적으면 이름 옆에 작게 보입니다. "연도-월-일" 형식으로 적습니다. 화면에는 연도와 월만 보입니다.
+# education에 항목을 넣으면 섹션 제목이 "자격증 · 교육"으로 바뀌고 교육 이수 목록이 나옵니다.
+#   detail에는 교육 시간 등을 적습니다. 예: 2일, 16시간
+#   post에 블로그 후기 글 주소를 적으면 링크가 걸립니다. 예: /blog/kisa-academy-review/
+certificates:
+  - name: 프로그래밍기능사(정보처리기능사)
+    issuer: 한국산업인력공단
+    date: "2021-07-16"
+
+  - name: 리눅스마스터 2급
+    issuer: 한국정보통신진흥협회
+    date: "2021-07-02"
+
+  - name: 인터넷보안전문가 2급
+    issuer: 한국정보통신자격협회
+    date: "2020-11-24"
+
+  - name: 네트워크관리사 2급
+    issuer: 한국정보통신자격협회
+    date: "2020-07-28"
+
+  - name: COS Pro 2급 (Python)
+    issuer: YBM
+    date: "2019-10-20"
+
+education:
+  - name: 방화벽과 웹 애플리케이션 방화벽(FW, WAF)
+    issuer: KISA 아카데미 Security-Gym
+    date: "2026-11-28"
+    detail: 2일, 14시간
+
+  - name: 확장형 탐지 및 대응 솔루션(XDR)
+    issuer: KISA 아카데미 Security-Gym
+    date: "2026-11-07"
+    detail: 2일, 14시간
+
+# 교육을 추가할 때는 아래 형식으로 적습니다. post는 후기 글이 있을 때만 적습니다.
+#  - name: 과정 이름
+#    issuer: KISA 아카데미
+#    date: "2026-12-01"
+#    detail: 2일, 16시간
+#    post: /blog/글-주소/
