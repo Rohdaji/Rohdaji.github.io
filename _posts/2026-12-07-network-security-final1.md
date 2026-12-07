@@ -3,7 +3,7 @@ title: "네트워크 보안 실습 최종본1"
 date: 2026-12-07 15:31:42 +0900
 category: Class
 subcategory: 네트워크 보안 실습
-tags: []
+tags: [Network,3대서버]
 ---
 
 \[최종\]

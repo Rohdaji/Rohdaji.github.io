@@ -3,7 +3,7 @@ title: "네트워크 보안 실습 3주차"
 date: 2026-12-07 15:28:31 +0900
 category: Class
 subcategory: 네트워크 보안 실습
-tags: []
+tags: [Network,gns3,Sophos]
 ---
 
 \[5주차\]
