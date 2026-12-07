@@ -133,6 +133,8 @@ Kali에서 Mainserver까지 http, ftp, ssh 연결이 잘 되는 모습이다.
 
 이제 3대 서버를 구축해보자
 
+**GNS3에서 mainserver 종료 후, virtual box에서 mainserver 띄운 후 진행할것, 기본경로가 일반드라이버로 잡혀 인터넷이 안돼 패키지 설치가 불가능함.**
+
 1.호스트 네임 설정
 ```bash
 sudo su
@@ -228,9 +230,9 @@ makemap hash /etc/mail/access < /etc/mail/access
 5-1. dovecot.conf
 ```bash
 nano /etc/dovecot/dovecot.conf
-listen = *
-base_dir = /var/run/dovecot/
-disable_plaintext_auth = no
+listen = * (주석해제 및 수정)
+base_dir = /var/run/dovecot/ (주석해제)
+disable_plaintext_auth = no (base_dir 밑에 새로 입력)
 ```
 
 5-2. 10-mail.conf
@@ -257,6 +259,7 @@ ls -l /var/mail/        # user1 파일이 생기면 성공
 
 8.Sophos UTM DNAT 및 방화벽 추가
 DNS(53), SMTP, POP3, IMAP 
+![alt text](/assets/images/posts/2026-12-07-network-security-final2/image-5.png)
 
 9.kali 클라이언트 설정
 ```bash
@@ -267,4 +270,19 @@ echo "nameserver 200.200.200.1" > /etc/resolv.conf
 dig www.victim.kr +short
 nslookup mail.victim.kr
 firefox http://www.victim.kr &
+```
+
+10.점검
+kali 에서
+```bash
+nc -vzn -w 3 200.200.200.1 80
+nc -vzn -w 3 200.200.200.1 25
+nc -vzn -w 3 200.200.200.1 143
+```
+
+mainserver에서
+```bash
+nc -vzn -w 3 127.0.0.1 25
+nc -vzn -w 3 172.16.0.2 25  #내부 IP로도 열려있는지
+nc -vzn -w 3 172.16.0.2 143
 ```
