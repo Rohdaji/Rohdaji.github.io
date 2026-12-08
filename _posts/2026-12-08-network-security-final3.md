@@ -71,7 +71,7 @@ sudo snort -T -c /etc/snort/snort.conf -i enp0s9 (문법 검사)
 sudo snort -i enp0s9 -c /etc/snort/snort.conf -A full -l /var/log/snort (탐지 모드 실행)
 ```
 
-6.공격 및 탐지
+6.대시보드 구성
 ```bash
 # SSH 무차별 대입
 hydra -l master -P /tmp/pass.txt -t 4 ssh://200.200.200.1
@@ -135,7 +135,7 @@ sudo snort -i enp0s9 -c /etc/snort/snort.conf -A full -l /var/log/snort
 7.Sophos WAF
 ```text
 7-1. Real Webserver (실제 웹서버 등록)
-
+![alt text](/assets/images/posts/2026-12-08-network-security-final3/image-8.png)
 Webserver Protection → Web Application Firewall → Real Webservers → New
 Name: mainserver-web
 Host: mainserver
@@ -143,12 +143,14 @@ Type: Plaintext (HTTP)
 Port: 80
 
 7-2. Firewall Profile (공격 차단 규칙)
+![alt text](/assets/images/posts/2026-12-08-network-security-final3/image-7.png)
 Firewall Profiles → New
 Name: waf-profile
 Mode: Reject
 Common Threats Filter: 체크
 
 7-3. Virtual Webserver (외부 접속 입구)
+![alt text](/assets/images/posts/2026-12-08-network-security-final3/image-6.png)
 Virtual Webservers → New
 Name: vhost-main
 Interface: External
@@ -159,6 +161,11 @@ Firewall Profile: waf-profile
 
 7-4. 기존 DNAT 비활성화 (중요)
 DNAT 80번을 비활성화 하지않으면 WAF를 거치지않고 서버로 다이렉트로 요청이 가기때문에 꼭 비활성화를 해야함
+![alt text](/assets/images/posts/2026-12-08-network-security-final3/image-5.png)
 ```
-최종망구성
+7-5.방화벽 WAF log
+![alt text](/assets/images/posts/2026-12-08-network-security-final3/image-4.png)
+
+최종망구성, 탐지 대시보드
 ![alt text](/assets/images/posts/2026-12-08-network-security-final3/image-2.png)
+![alt text](/assets/images/posts/2026-12-08-network-security-final3/image-3.png)
