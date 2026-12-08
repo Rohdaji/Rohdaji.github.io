@@ -72,15 +72,61 @@ sudo snort -i enp0s9 -c /etc/snort/snort.conf -A full -l /var/log/snort (탐지 
 hydra -l master -P /tmp/pass.txt -t 4 ssh://200.200.200.1
 ```
 
-6-1 대시보드에서 탐지하기
+6-1. 패키지 설치
+
 ```bash
-cd /home/master/venvs/mysite
-source /bin/activate
-python app.py
+sudo apt update
+sudo apt install -y python3 python3-pip python3-venv python3-dev build-essential
+python3 --version
+pip3 --version
 ```
 
-3. 설정
-3-1. Real Webserver (실제 웹서버 등록)
+6-2. 작업 디렉터리 및 가상환경 생성
+```bash
+mkdir -p /home/master/projects
+mkdir -p /home/master/venvs
+python3 -m venv /home/master/venvs/mysite
+```
+
+6-3.가상환경 활성화 및 패키지 설치
+```bash
+source /home/master/venvs/mysite/bin/activate
+pip install --upgrade pip
+pip install flask gunicorn
+```
+
+6-4.권한 설정
+```bash
+sudo chown -R master:master /home/master/projects
+sudo chown -R master:master /home/master/venvs
+```
+
+6-5.Flask 애플리케이션
+```
+/home/master/projects/app.py 작성. alert 파일을 파싱해 공격 유형별 집계, 출발지 IP 순위, 심각도(HIGH/MEDIUM/LOW) 분류, 실시간 이벤트 로그를 표시한다. (전체 코드는 별첨)
+핵심 동작:
+/var/log/snort/alert 파일을 읽어 정규식으로 탐지 내역 추출
+5초마다 자동 새로고침으로 실시간 갱신
+공격 유형에 따라 심각도 자동 분류 (BRUTE/SQL → HIGH, SCAN → MEDIUM 등)s
+```
+
+6-6.실행
+```bash
+sudo chmod -R +r /var/log/snort/
+source /home/master/venvs/mysite/bin/activate
+cd /home/master/projects
+python3 app.py
+```
+
+6-7.연동하기
+대시보드가 데이터를 읽으려면 Snort를 파일 기록 모드로 실행해야함
+-A console(화면 출력)만 쓰면 파일에 기록되지 않아 대시보드에 표시되지 않는다. 반드시 -A full + -l /var/log/snort 사용.
+```bash
+sudo snort -i enp0s9 -c /etc/snort/snort.conf -A full -l /var/log/snort 
+```
+
+7.Sophos WAF
+7-1. Real Webserver (실제 웹서버 등록)
 
 Webserver Protection → Web Application Firewall → Real Webservers → New
 Name: mainserver-web
@@ -88,13 +134,13 @@ Host: mainserver
 Type: Plaintext (HTTP)
 Port: 80
 
-3-2. Firewall Profile (공격 차단 규칙)
+7-2. Firewall Profile (공격 차단 규칙)
 Firewall Profiles → New
 Name: waf-profile
 Mode: Reject
 Common Threats Filter: 체크
 
-3-3. Virtual Webserver (외부 접속 입구)
+7-3. Virtual Webserver (외부 접속 입구)
 Virtual Webservers → New
 Name: vhost-main
 Interface: External
@@ -103,8 +149,8 @@ Domains: 200.200.200.1 (outside)
 Real Webservers: mainserver-web
 Firewall Profile: waf-profile
 
-3-4. 기존 DNAT 비활성화 (중요)
+7-4. 기존 DNAT 비활성화 (중요)
 DNAT 80번을 비활성화 하지않으면 WAF를 거치지않고 서버로 다이렉트로 요청이 가기때문에 꼭 비활성화를 해야함
 
 최종망구성
-![alt text](/assets/images/posts/2026-12-08-network-security-final3/image-1.png)
+![alt text](/assets/images/posts/2026-12-08-network-security-final3/image-2.png)
