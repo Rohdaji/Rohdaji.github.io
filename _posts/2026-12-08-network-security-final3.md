@@ -107,3 +107,7 @@ Domains: www.victim.kr, victim.kr
 Real Webservers: mainserver-web 선택
 Firewall Profile: waf-profile 선택
 3-4. 기존 DNAT 비활성화 (중요)
+
+
+최종망구성
+![alt text](/assets/images/posts/2026-12-08-network-security-final3/image-1.png)
