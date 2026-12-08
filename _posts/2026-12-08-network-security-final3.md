@@ -11,7 +11,7 @@ tags: []
 **2.IDS에서 탐지한 공격을 webserver로 보내서 webserver의 대시보드에서 확인할 것.**
 ![alt text](/assets/images/posts/2026-12-08-network-security-final3/image.png)
 
-IDS 인터페이스 매핑 (GNS3 어댑터 순서 → 리눅스 이름):
+IDS 인터페이스 매핑
 e0 → enp0s3 (NAT, 인터넷/apt용)
 e1 → enp0s8 (통신용, IP 할당)
 e2 → enp0s9 (미러링 수신, IP 없음)
@@ -83,31 +83,28 @@ python app.py
 3-1. Real Webserver (실제 웹서버 등록)
 
 Webserver Protection → Web Application Firewall → Real Webservers → New
-
 Name: mainserver-web
-Host: mainserver (172.16.0.2)
+Host: mainserver
 Type: Plaintext (HTTP)
 Port: 80
+
 3-2. Firewall Profile (공격 차단 규칙)
-
-→ Firewall Profiles → New
-
+Firewall Profiles → New
 Name: waf-profile
-Mode: Reject (차단) — 초기 테스트는 Monitor(탐지만)로 시작 후 전환 권장
-Common Threats Filter: 체크 (SQL 인젝션·XSS 등 차단의 핵심)
-Rigidity: Medium (High는 정상 요청도 오탐 가능)
+Mode: Reject
+Common Threats Filter: 체크
+
 3-3. Virtual Webserver (외부 접속 입구)
-
-→ Virtual Webservers → New
-
+Virtual Webservers → New
 Name: vhost-main
 Interface: External
 Type: Plaintext (HTTP), Port 80
-Domains: www.victim.kr, victim.kr
-Real Webservers: mainserver-web 선택
-Firewall Profile: waf-profile 선택
-3-4. 기존 DNAT 비활성화 (중요)
+Domains: 200.200.200.1 (outside)
+Real Webservers: mainserver-web
+Firewall Profile: waf-profile
 
+3-4. 기존 DNAT 비활성화 (중요)
+DNAT 80번을 비활성화 하지않으면 WAF를 거치지않고 서버로 다이렉트로 요청이 가기때문에 꼭 비활성화를 해야함
 
 최종망구성
 ![alt text](/assets/images/posts/2026-12-08-network-security-final3/image-1.png)
