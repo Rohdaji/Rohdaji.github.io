@@ -34,15 +34,11 @@ tags: [Network,UTM]
 \[스위치 포트 미러링\]
 
 enable
-
 configure terminal
-
-monitor session 1 source interface fastethernet 1/1 - 14
-
+no monitor session 1
+monitor session 1 source interface fastethernet 1/0 - 14
 monitor session 1 destination interface fastethernet 1/15
-
 end
-
 show monitor session 1
 
 ---
