@@ -1,5 +1,5 @@
 ---
-title: "File inclusion"
+title: "[WEB] File inclusion"
 date: 2026-12-09 02:08:22 +0900
 category: Study
 subcategory: WEB
