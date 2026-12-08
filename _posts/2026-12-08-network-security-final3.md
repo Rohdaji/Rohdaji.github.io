@@ -8,7 +8,6 @@ tags: []
 
 **구성변경**
 **1.미러링 전용 포트를 하나 만들어서 IDS의 통신포트랑 분리할 것.**
-**2.IDS에서 탐지한 공격을 webserver로 보내서 webserver의 대시보드에서 확인할 것.**
 ![alt text](/assets/images/posts/2026-12-08-network-security-final3/image.png)
 
 IDS 인터페이스 매핑
@@ -58,7 +57,13 @@ var RULE_PATH /etc/snort/rules
 ```
 
 4.탐지 규칙(local.rules)
-alert tcp any any -> $HOME_NET 22 (msg:"SSH BRUTE FORCE DETECTED"; flags:S; detection_filter:track by_src, count 10, seconds 60; sid:1000022; rev:1;)
+```text
+SSH Brute Force : alert tcp any any -> $HOME_NET 22 (msg:"SSH BRUTE FORCE DETECTED"; flags:S; detection_filter:track by_src, count 10, seconds 60; sid:1000022; rev:1;)
+FTP Brute Force : alert tcp any any -> $HOME_NET 21 (msg:"FTP BRUTE FORCE DETECTED"; detection_filter:track by_src, count 3, seconds 60; sid:1000021; rev:1;)
+Port SCAN : alert tcp any any -> $HOME_NET any (msg:"Nmap SYN Scan Detected"; flags:S; detection_filter:track by_src, count 15, seconds 5; sid:1000002; rev:1;)
+SQL 인젝션 탐지 : alert tcp any any -> $HOME_NET 80 (msg:"SQL Injection - UNION"; content:"union"; nocase; sid:1000100; rev:1;)
+alert tcp any any -> $HOME_NET 80 (msg:"SQL Injection - OR 1=1"; content:"or 1=1"; nocase; sid:1000101; rev:1;)
+```
 
 5.실행
 ```bash
@@ -102,7 +107,7 @@ sudo chown -R master:master /home/master/venvs
 ```
 
 6-5.Flask 애플리케이션
-```
+```text
 /home/master/projects/app.py 작성. alert 파일을 파싱해 공격 유형별 집계, 출발지 IP 순위, 심각도(HIGH/MEDIUM/LOW) 분류, 실시간 이벤트 로그를 표시한다. (전체 코드는 별첨)
 핵심 동작:
 /var/log/snort/alert 파일을 읽어 정규식으로 탐지 내역 추출
@@ -119,13 +124,16 @@ python3 app.py
 ```
 
 6-7.연동하기
+```text
 대시보드가 데이터를 읽으려면 Snort를 파일 기록 모드로 실행해야함
 -A console(화면 출력)만 쓰면 파일에 기록되지 않아 대시보드에 표시되지 않는다. 반드시 -A full + -l /var/log/snort 사용.
+```
 ```bash
 sudo snort -i enp0s9 -c /etc/snort/snort.conf -A full -l /var/log/snort 
 ```
 
 7.Sophos WAF
+```text
 7-1. Real Webserver (실제 웹서버 등록)
 
 Webserver Protection → Web Application Firewall → Real Webservers → New
@@ -151,6 +159,6 @@ Firewall Profile: waf-profile
 
 7-4. 기존 DNAT 비활성화 (중요)
 DNAT 80번을 비활성화 하지않으면 WAF를 거치지않고 서버로 다이렉트로 요청이 가기때문에 꼭 비활성화를 해야함
-
+```
 최종망구성
 ![alt text](/assets/images/posts/2026-12-08-network-security-final3/image-2.png)
