@@ -1,8 +1,8 @@
 ---
 title: "[WEB] Race Condition"
 date: 2026-10-22 17:36:59 +0900
-category: Project
-subcategory: SOTI CTF
+category: Study
+subcategory: WEB
 tags: [Web, CTF]
 ---
 

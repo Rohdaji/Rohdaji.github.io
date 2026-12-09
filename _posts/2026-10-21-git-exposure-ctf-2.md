@@ -1,8 +1,8 @@
 ---
 title: "[WEB] .git 2"
 date: 2026-10-21 14:13:27 +0900
-category: Project
-subcategory: SOTI CTF
+category: Study
+subcategory: WEB
 tags: [Web, Git, CTF, Writeup]
 ---
 
