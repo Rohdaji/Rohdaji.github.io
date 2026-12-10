@@ -28,9 +28,10 @@ agent 100대 이하 라면 이 구성을 권장한다.
 
 ```text 사용하는 포트
 Wazuh 구성요소끼리, 그리고 에이전트와 서버가 통신할 때 쓰는 기본 포트다. all-in-one에서는 9200과 9300~9400이 서버 내부에서만 쓰이므로 밖에 열 필요가 없다.
+```
 
 | 구성요소 | 포트 | 프로토콜 | 용도 | 외부 개방 |
-| --- | --- | --- | --- | --- |
+|---|---|---|---|---|
 | Wazuh server | 1514 | TCP | 에이전트가 이벤트를 보내는 연결 | 필요 |
 | Wazuh server | 1515 | TCP | 에이전트 등록(enrollment) | 필요 |
 | Wazuh server | 55000 | TCP | Wazuh server REST API | 필요할 때만 |
@@ -39,7 +40,7 @@ Wazuh 구성요소끼리, 그리고 에이전트와 서버가 통신할 때 쓰�
 | Wazuh indexer | 9200 | TCP | indexer REST API | 불필요(내부) |
 | Wazuh indexer | 9300~9400 | TCP | indexer 클러스터 통신 | 불필요(단일 노드) |
 | Wazuh dashboard | 443 | TCP | 웹 대시보드 | 필요 |
-```
+
 
 2.설치 전 서버 점검
 
@@ -153,6 +154,7 @@ sudo ss -tlnp | grep -E ':(443|1514|1515|9200|55000)\b'
 5-1. 대시보드 접속
 서버와 같은 네트워크에 있는 PC의 브라우저에서 또는 각 환경에 맞게 접속.
 https://<서버 IP> 443포트만 열려있기 때문에 https:// 로 접속해야한다.
+
 ![alt text](/assets/images/posts/2026-12-09-wazuh-server-setup/image-9.png)
 
 5-2 비밀번호 변경
@@ -200,6 +202,7 @@ sudo cp /var/ossec/etc/ossec.conf /var/ossec/etc/ossec.conf.bak.$(date +%F)
 
 7-1. 로그위치
 ### 로그 위치
+
 | 로그 | 위치 | 보는 법 |
 | --- | --- | --- |
 | 설치 도우미 | `/var/log/wazuh-install.log` | `sudo tail -n 100 /var/log/wazuh-install.log` |
