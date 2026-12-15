@@ -1,5 +1,5 @@
 ---
-title: "[Wazuh] OPNsense ssh, https 로그인 실패 탐지하기"
+title: "[Wazuh] OPNsense https 로그인 실패 탐지하기"
 date: 2026-12-15 17:15:55 +0900
 category: Project
 subcategory: SOTI 보안 인프라 구축
