@@ -20,11 +20,11 @@ tags: []
 
 ## 2. OPNsense WEB GUI Login N회 이상 실패하기
 - N회 이상 실패하게 되면 OPNsense가 자동 생성하는 **sshlockout** 룰에 의해 헤당 IP가 pf 테이블 `<sshlockout>`에 추가되고, 방화벽의 SSH, HTTPS 접속이 차단된다.
+
 ```bash 
 #방화벽 쉘에 입력해 차단된 IP를 확인
 pfctl -t sshlockout -T show  
-
-# 차단 해제 (SSH가 막혔으므로 콘솔에서 실행)
+#차단 해제 (SSH가 막혔으므로 콘솔에서 실행)
 pfctl -t sshlockout -T delete <차단된 IP>
 ```
 
@@ -35,7 +35,9 @@ pfctl -t sshlockout -T delete <차단된 IP>
 올라오는 상관 분석(Correlation) 룰이다. 단일 차단은 낮은 레벨로 기록되지만,
 반복되면 스캔이나 무차별 접속 시도로 의심해 레벨 10으로 알린다.
 ![alt text](/assets/images/posts/2026-12-15-wazuh-ruleset/image-1.png)
+
 #### 방화벽 반복 차단 탐지 (Rule 87702)
+
 | 항목 | 값 |
 |---|---|
 | 룰 | 87702 – Multiple pfSense firewall blocks events from same source |
