@@ -92,7 +92,7 @@ curl -sO https://packages.wazuh.com/4.14/wazuh-install.sh && sudo bash ./wazuh-i
 
 4.설치 확인
 추가로 구성요소가 제대로 돌고 서로 연결되었는지 확인해야한다.
-먼저 확인에 쓸 비밀번호를 확인한다. 모든 계정 비밀번호는 설치 폴더의 wazuh-isntall-files.war 안 wazuh-passwords.txt에 있다. admin과 wazuh의 비밀번호를 적어두자
+먼저 확인에 쓸 비밀번호를 확인한다. 모든 계정 비밀번호는 설치 폴더의 wazuh-istall-files.war 안 wazuh-passwords.txt에 있다. admin과 wazuh의 비밀번호를 적어두자
 ```bash
 cd ~/wazuh
 sudo tar -O -xvf wazuh-install-files.tar wazuh-install-files/wazuh-passwords.txt
