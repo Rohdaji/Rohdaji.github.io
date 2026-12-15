@@ -1,5 +1,5 @@
 ---
-title: "OPNsense 초기 설치가이드"
+title: "[OPNsense] 초기 설치가이드"
 date: 2026-12-15 12:29:47 +0900
 category: Project
 subcategory: SOTI 보안 인프라 구축
