@@ -59,7 +59,9 @@ tags: []
 >>> Install (ZFS) 로 설치
 ![파일 시스템 설정](/assets/images/posts/2026-12-15-opnsense-setup/image-5.png)
 >>>
+
 ZFS를 고르는 이유
+
 | 비교 | ZFS | UFS |
 |---|---|---|
 | 갑작스러운 정전 | **강함.** 쓰기 도중 꺼져도 파일 시스템이 잘 안 깨짐 | 정전 시 파일 시스템 검사와 손상 가능성이 있음 |
