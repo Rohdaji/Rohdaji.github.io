@@ -1,8 +1,7 @@
 ---
 title: "[WEB] .git 노출과 히스토리 복구 - demo"
 date: 2026-12-09 10:03:00 +0900
-category: Project
-subcategory: SOTI CTF
+category: 동아리 CTF 문제 제작
 tags: [Web, CTF, Git, 출제]
 ---
 

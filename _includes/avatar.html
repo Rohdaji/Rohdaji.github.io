@@ -1,0 +1,7 @@
+{% comment %} 프로필 사진. _data/profile.yml의 photo가 비어 있으면 이름 첫 글자를 동그라미로 보여줍니다. size: sm, md, lg {% endcomment %}
+{% assign profile = site.data.profile %}
+{% if profile.photo %}
+<img class="avatar avatar--{{ include.size | default: 'md' }}" src="{{ profile.photo | relative_url }}" alt="" width="96" height="96">
+{% else %}
+<span class="avatar avatar--{{ include.size | default: 'md' }}" aria-hidden="true">{{ profile.name | slice: 0 }}</span>
+{% endif %}

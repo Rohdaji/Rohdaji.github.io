@@ -1,8 +1,7 @@
 ---
 title: "[WEB] Race Condition"
 date: 2026-10-22 17:36:59 +0900
-category: Study
-subcategory: WEB
+category: WEB
 tags: [Web, CTF]
 ---
 

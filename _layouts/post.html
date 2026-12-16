@@ -1,37 +1,59 @@
 ---
 layout: default
 ---
-<article class="wrap article">
-  <header class="article__header">
-    {% if page.category %}
-    {% assign category = site.data.categories | where: "name", page.category | first %}
-    {% assign sub = category.subs | where: "name", page.subcategory | first %}
-    <p class="article__category">
-      <a href="{{ '/blog/' | relative_url }}?category={{ category.slug }}">{{ page.category }}</a>
-      {% if sub %}<span aria-hidden="true">/</span> <a href="{{ '/blog/' | relative_url }}?category={{ category.slug }}&amp;sub={{ sub.slug }}">{{ sub.name }}</a>{% endif %}
-    </p>
-    {% endif %}
-    <h1>{{ page.title | escape }}</h1>
-    {% if page.description %}<p class="article__summary">{{ page.description | escape }}</p>{% endif %}
-    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
-    {% if page.tags.size > 0 %}
-    <ul class="article__tags" aria-label="태그">
-      {% for tag in page.tags %}<li>#{{ tag }}</li>{% endfor %}
-    </ul>
-    {% endif %}
-  </header>
+{% assign profile = site.data.profile %}
+{% assign category = site.data.categories | where: "name", page.category | first %}
+<div class="wrap post-layout">
+  <article class="article">
+    <header class="article__header">
+      <nav class="crumbs" aria-label="위치">
+        <a href="{{ '/' | relative_url }}" aria-label="홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v10.5h13V9"/></svg></a>
+        {% if category %}
+        <svg class="crumbs__sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        <a class="crumbs__cat" href="{{ '/' | relative_url }}?category={{ category.slug }}#posts">{{ category.name }}</a>
+        {% endif %}
+      </nav>
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.description %}<p class="article__summary">{{ page.description | escape }}</p>{% endif %}
+      <div class="byline">
+        {% include avatar.html size="md" %}
+        <div>
+          <p class="byline__name">{{ profile.name }}</p>
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+        </div>
+      </div>
+    </header>
 
-  <div class="prose">
-    {{ content | replace: '<img src="../assets/', '<img src="/assets/' }}
-  </div>
+    <div class="prose">
+      {{ content | replace: '<img src="../assets/', '<img src="/assets/' }}
+    </div>
 
-  <nav class="article__nav" aria-label="다른 글">
-    {% if page.previous %}
-    <a href="{{ page.previous.url | relative_url }}"><span>이전 글</span>{{ page.previous.title | escape }}</a>
-    {% endif %}
-    {% if page.next %}
-    <a href="{{ page.next.url | relative_url }}"><span>다음 글</span>{{ page.next.title | escape }}</a>
-    {% endif %}
-    <a href="{{ '/blog/' | relative_url }}">모든 글 보기</a>
-  </nav>
-</article>
+    <nav class="article__nav" aria-label="다른 글">
+      {% if page.previous %}
+      <a href="{{ page.previous.url | relative_url }}"><span>이전 글</span>{{ page.previous.title | escape }}</a>
+      {% endif %}
+      {% if page.next %}
+      <a href="{{ page.next.url | relative_url }}"><span>다음 글</span>{{ page.next.title | escape }}</a>
+      {% endif %}
+    </nav>
+  </article>
+
+  <aside class="post-side">
+    <div class="post-side__sticky" data-side>
+      <nav class="toc" data-toc hidden aria-label="목차">
+        <h2 class="side-box__title">목차</h2>
+        <ol class="toc__list"></ol>
+      </nav>
+      {% if page.previous or page.next %}
+      <nav class="side-nav" aria-label="이전 글과 다음 글">
+        {% if page.previous %}
+        <a href="{{ page.previous.url | relative_url }}"><span>이전 글</span>{{ page.previous.title | escape }}</a>
+        {% endif %}
+        {% if page.next %}
+        <a href="{{ page.next.url | relative_url }}"><span>다음 글</span>{{ page.next.title | escape }}</a>
+        {% endif %}
+      </nav>
+      {% endif %}
+    </div>
+  </aside>
+</div>

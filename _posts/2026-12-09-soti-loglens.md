@@ -1,8 +1,7 @@
 ---
 title: "[WEB] jsonpath-plus RCE (CVE-2024-21534) - LogLens"
 date: 2026-12-09 10:05:00 +0900
-category: Project
-subcategory: SOTI CTF
+category: 동아리 CTF 문제 제작
 tags: [Web, CTF, CVE, RCE, 출제]
 ---
 

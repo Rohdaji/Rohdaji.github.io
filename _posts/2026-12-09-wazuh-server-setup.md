@@ -1,8 +1,7 @@
 ---
 title: "[Wazuh] Wazuh server 세팅"
 date: 2026-12-09 16:09:20 +0900
-category: Project
-subcategory: SOTI 보안 인프라 구축
+category: 동아리 내 보안 인프라 구축
 tags: []
 ---
 

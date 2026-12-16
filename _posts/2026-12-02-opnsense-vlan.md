@@ -1,8 +1,7 @@
 ---
 title: "[OPNsense] VLAN Setting version1"
 date: 2026-12-02 01:41:02 +0900
-category: Project
-subcategory: SOTI 보안 인프라 구축
+category: 동아리 내 보안 인프라 구축
 tags: [OPNsense, VLAN]
 ---
 

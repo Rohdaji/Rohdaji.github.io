@@ -1,8 +1,7 @@
 ---
 title: "[WEB] Error-Based SQL Injection"
 date: 2026-10-14 16:40:45 +0900
-category: Study
-subcategory: WEB
+category: WEB
 tags: [Web, SQL Injection, CTF]
 ---
 

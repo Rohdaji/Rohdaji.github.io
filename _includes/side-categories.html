@@ -1,0 +1,11 @@
+{% comment %} 오른쪽 카테고리 목록. 누르면 홈에서 그 카테고리 글만 보여줍니다. current: 지금 보고 있는 카테고리 slug {% endcomment %}
+<section class="side-box" aria-labelledby="side-categories-title">
+  <h2 class="side-box__title" id="side-categories-title">카테고리</h2>
+  <ul class="cat-list">
+    <li><a class="cat-list__link" href="{{ '/' | relative_url }}#posts" data-filter="" data-name="전체 글"{% if include.current == "" %} aria-current="true"{% endif %}>전체 글 <span>{{ site.posts.size }}</span></a></li>
+    {% for category in site.data.categories %}
+    {% assign count = site.posts | where: "category", category.name | size %}
+    <li><a class="cat-list__link" href="{{ '/' | relative_url }}?category={{ category.slug }}#posts" data-filter="{{ category.slug }}" data-name="{{ category.name }}"{% if include.current == category.slug %} aria-current="true"{% endif %}><i class="dot" aria-hidden="true"></i>{{ category.name }} <span>{{ count }}</span></a></li>
+    {% endfor %}
+  </ul>
+</section>

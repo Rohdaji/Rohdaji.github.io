@@ -1,8 +1,7 @@
 ---
 title: "네트워크 보안 실습 최종본2"
 date: 2026-12-07 15:31:55 +0900
-category: Class
-subcategory: 네트워크 보안 실습
+category: 보안네트워크
 tags: [Network,UTM]
 ---
 

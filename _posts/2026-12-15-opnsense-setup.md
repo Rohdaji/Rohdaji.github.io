@@ -1,8 +1,7 @@
 ---
 title: "[OPNsense] 초기 설치가이드"
 date: 2026-12-15 12:29:47 +0900
-category: Project
-subcategory: SOTI 보안 인프라 구축
+category: 동아리 내 보안 인프라 구축
 tags: []
 ---
 ### > 본 글의 캡처는 VM에서 찍었지만, 설명은 실제 장비에 USB로 부팅하는 기준이다. 설치 화면은 동일하고, NIC·디스크 이름만 실제 장비와 다르게 보인다.

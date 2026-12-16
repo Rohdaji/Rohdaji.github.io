@@ -1,0 +1,101 @@
+---
+layout: default
+title: Profile
+description: 노재을(Rohdaji)의 자기소개, 연혁, 자격, 프로젝트
+permalink: /profile/
+---
+{% comment %}
+프로필 페이지. 섹션 순서: 자기소개 - 연혁 - 자격 - 프로젝트.
+스크롤하면 assets/js/profile.js가 섹션이 튕기듯 들어오게 하고, 왼쪽 진행선과 연혁 선을 그립니다.
+{% endcomment %}
+{% assign profile = site.data.profile %}
+<div class="profile" data-profile>
+  <nav class="profile-nav" aria-label="프로필 목차">
+    <div class="wrap">
+      <div class="profile-nav__bar" data-profile-nav>
+        <span class="profile-nav__pill" aria-hidden="true"></span>
+        <ul class="profile-nav__list">
+          <li><a href="#about">자기소개</a></li>
+          <li><a href="#history">연혁</a></li>
+          <li><a href="#certifications">자격</a></li>
+          <li><a href="#projects">프로젝트</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="profile-rail" aria-hidden="true">
+    <span class="profile-rail__fill" data-rail></span>
+    <span class="profile-rail__dot" data-rail-dot="about"></span>
+    <span class="profile-rail__dot" data-rail-dot="history"></span>
+    <span class="profile-rail__dot" data-rail-dot="certifications"></span>
+    <span class="profile-rail__dot" data-rail-dot="projects"></span>
+  </div>
+
+  <section class="pf-section" id="about" aria-labelledby="about-title" data-pf-section>
+    <div class="wrap pf-inner">
+      <p class="pf-kicker">01 · About</p>
+      <h2 class="pf-title" id="about-title">자기소개</h2>
+      <div class="pf-about">
+        {% include avatar.html size="xl" %}
+        <div>
+          <p class="pf-about__name">{{ profile.name }} <span>{{ profile.nickname }}</span></p>
+          <p class="pf-about__headline">{{ profile.headline }}</p>
+          {% for paragraph in profile.about %}
+          <p class="pf-about__text">{{ paragraph }}</p>
+          {% endfor %}
+          <ul class="intro__meta">
+            {% if profile.school %}<li>{{ profile.school }}</li>{% endif %}
+            {% if profile.email %}<li><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>{% endif %}
+            {% for link in profile.links %}<li><a href="{{ link.url }}">{{ link.name }}</a></li>{% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-section" id="history" aria-labelledby="history-title" data-pf-section>
+    <div class="wrap pf-inner">
+      <p class="pf-kicker">02 · History</p>
+      <h2 class="pf-title" id="history-title">연혁</h2>
+      {% include timeline.html %}
+    </div>
+  </section>
+
+  <section class="pf-section" id="certifications" aria-labelledby="certifications-title" data-pf-section>
+    <div class="wrap pf-inner">
+      <p class="pf-kicker">03 · Certifications</p>
+      <h2 class="pf-title" id="certifications-title">자격{% if site.data.certifications.education.size > 0 %} · 교육{% endif %}</h2>
+      {% include credentials.html %}
+    </div>
+  </section>
+
+  <section class="pf-section" id="projects" aria-labelledby="projects-title" data-pf-section>
+    <div class="wrap pf-inner">
+      <p class="pf-kicker">04 · Projects</p>
+      <h2 class="pf-title" id="projects-title">프로젝트</h2>
+      <div class="projects">
+        {% for project in site.data.projects %}
+        <article class="project">
+          <h3 class="project__name">{{ project.name }}</h3>
+          <div class="project__body">
+            <p>{{ project.summary }}</p>
+            {% if project.tech %}<ul class="project__tech">{% for t in project.tech %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+            {% if project.links %}
+            <ul class="link-row">
+              {% for link in project.links %}
+              <li><a class="text-link" href="{{ link.url }}" aria-label="{{ project.name | escape }} {{ link.name | escape }}">{{ link.name }}</a></li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+          </div>
+          {% if project.image %}
+          <img class="project__image" src="{{ project.image | relative_url }}" alt="{{ project.image_alt | default: project.name | escape }}" loading="lazy">
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</div>
+<script src="{{ '/assets/js/profile.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

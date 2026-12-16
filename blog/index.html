@@ -1,7 +1,19 @@
 ---
-layout: default
-title: 블로그
-description: 만들고 배운 것을 정리한 글입니다.
+layout: null
 permalink: /blog/
+sitemap: false
 ---
-{% include blog-list.html %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>블로그로 이동합니다</title>
+  <meta name="robots" content="noindex">
+  <!-- 블로그가 홈으로 옮겨졌습니다. 예전 /blog/?category=... 주소도 홈으로 보냅니다. -->
+  <script>location.replace('{{ "/" | relative_url }}' + location.search + location.hash);</script>
+  <meta http-equiv="refresh" content="0; url={{ '/' | relative_url }}">
+</head>
+<body>
+  <p><a href="{{ '/' | relative_url }}">블로그 홈으로 이동</a></p>
+</body>
+</html>

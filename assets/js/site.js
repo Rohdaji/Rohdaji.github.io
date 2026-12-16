@@ -96,4 +96,70 @@
       }, 2000);
     });
   }
+
+  // 썸네일: 비율이 썸네일(16:10)과 많이 다른 사진은 확대하지 않고 통째로 보여줍니다.
+  function fitThumb(img) {
+    const ratio = img.naturalWidth / img.naturalHeight;
+    if (ratio > 2.4 || ratio < 1) img.classList.add('is-fit');
+  }
+  for (const img of document.querySelectorAll('.thumb img')) {
+    if (img.complete && img.naturalWidth) fitThumb(img);
+    else img.addEventListener('load', () => fitThumb(img), { once: true });
+  }
+
+  // 목차: "0. ", "1. "처럼 번호로 시작하는 h2, h3만 모아 오른쪽 목차를 만듭니다.
+  // 지금 읽는 제목은 진한 글씨로 표시합니다.
+  const toc = document.querySelector('[data-toc]');
+  const headings = [...document.querySelectorAll('.prose > h2, .prose > h3')]
+    .filter(heading => /^\d+(\.\d+)*\./.test(heading.textContent.trim()));
+  if (toc && headings.length >= 2) {
+    const list = toc.querySelector('.toc__list');
+    const links = headings.map((heading, i) => {
+      if (!heading.id) heading.id = 'section-' + (i + 1);
+      const item = document.createElement('li');
+      item.className = 'toc__item toc__item--' + heading.tagName.toLowerCase();
+      const link = document.createElement('a');
+      link.href = '#' + heading.id;
+      link.textContent = heading.textContent.trim();
+      item.append(link);
+      list.append(item);
+      return link;
+    });
+    toc.hidden = false;
+    // 목차가 길어 잘리면 목차 칸만 따로 스크롤됩니다.
+    const side = toc.closest('[data-side]') || toc;
+
+    let current = -1;
+    let ticking = false;
+
+    function update() {
+      ticking = false;
+      const line = parseFloat(getComputedStyle(root).fontSize) * 6;
+      let index = -1;
+      for (let i = 0; i < headings.length; i++) {
+        if (headings[i].getBoundingClientRect().top <= line) index = i;
+        else break;
+      }
+      // 맨 아래까지 내렸으면 마지막 제목을 강조합니다.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) index = headings.length - 1;
+      if (index === current) return;
+      if (current >= 0) {
+        links[current].classList.remove('is-active');
+        links[current].removeAttribute('aria-current');
+      }
+      current = index;
+      if (current < 0) return;
+      const active = links[current];
+      active.classList.add('is-active');
+      active.setAttribute('aria-current', 'location');
+      const top = active.getBoundingClientRect().top - side.getBoundingClientRect().top + side.scrollTop;
+      if (top < side.scrollTop || top + active.offsetHeight > side.scrollTop + side.clientHeight) {
+        side.scrollTop = top - side.clientHeight / 3;
+      }
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
 })();

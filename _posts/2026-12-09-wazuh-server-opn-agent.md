@@ -1,8 +1,7 @@
 ---
 title: "[wazuh] OPNsense서 발생한 이벤트 Wazuh 대시보드에서 확인하기"
 date: 2026-12-09 19:03:08 +0900
-category: Project
-subcategory: SOTI 보안 인프라 구축
+category: 동아리 내 보안 인프라 구축
 tags: []
 ---
 

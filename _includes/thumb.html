@@ -1,0 +1,15 @@
+{% comment %}
+글 썸네일. 글에 들어간 첫 번째 사진을 씁니다.
+다른 사진을 쓰고 싶으면 글 맨 위에 image: /assets/images/... 를 적습니다.
+사진이 없는 글은 옅은 회색 칸에 카테고리 이름만 작게 보여줍니다.
+{% endcomment %}
+{% assign cover = include.post.image %}
+{% unless cover %}
+{% assign parts = include.post.content | split: '<img src="' %}
+{% if parts.size > 1 %}{% assign cover = parts[1] | split: '"' | first | replace: '../assets/', '/assets/' %}{% endif %}
+{% endunless %}
+{% if cover %}
+<div class="thumb"><img src="{{ cover | relative_url }}" alt="" loading="lazy"></div>
+{% else %}
+<div class="thumb thumb--empty" aria-hidden="true"><span>{{ include.post.category }}</span></div>
+{% endif %}

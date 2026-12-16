@@ -1,73 +1,81 @@
 ---
 layout: default
 ---
-<section class="hero wrap">
-  <h1 class="hero__name">{{ site.title }}</h1>
-  <div class="hero__intro">
-    <p class="hero__tagline">{{ site.tagline }}</p>
-    <div class="hero__actions">
-      <a class="button" href="#projects">프로젝트 보기</a>
-      <a class="text-link" href="{{ '/blog/' | relative_url }}">블로그 읽기</a>
-    </div>
-  </div>
-</section>
+{% comment %}
+블로그 홈. 맨 위 짧은 소개, 최신 글 1개(크게) + 그다음 4개(작게), 아래에 지난 글과 오른쪽 카테고리·추천 글.
+카테고리를 누르면 assets/js/home.js가 그 카테고리 글만 보여줍니다. 자바스크립트가 꺼져 있으면 모든 글이 보입니다.
+{% endcomment %}
+{% assign profile = site.data.profile %}
+{% assign latest = site.posts | first %}
+<div class="wrap home" data-home>
 
-<section class="section" id="about" aria-labelledby="about-title">
-  <div class="wrap">
-    <div class="section__head">
-      <h2 class="section__title" id="about-title">소개</h2>
-      <a class="text-link" href="{{ '/blog/' | relative_url }}">블로그 바로가기</a>
-    </div>
-    <div class="about">
-      {% for paragraph in site.data.profile.about %}
-      <p>{{ paragraph }}</p>
-      {% endfor %}
-      <ul class="link-row">
-        {% for link in site.data.profile.links %}
-        <li><a class="text-link" href="{{ link.url }}">{{ link.name }}</a></li>
-        {% endfor %}
+  <section class="intro" aria-label="소개">
+    {% include avatar.html size="lg" %}
+    <div class="intro__text">
+      <h1 class="intro__name">{{ profile.name }} <span>{{ profile.nickname }}</span></h1>
+      <p class="intro__headline">{{ profile.headline }}</p>
+      <ul class="intro__meta">
+        {% if profile.school %}<li>{{ profile.school }}</li>{% endif %}
+        {% if profile.email %}<li><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>{% endif %}
+        {% for link in profile.links %}<li><a href="{{ link.url }}">{{ link.name }}</a></li>{% endfor %}
       </ul>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="history" aria-labelledby="history-title">
-  <div class="wrap">
-    <h2 class="section__title" id="history-title">연혁</h2>
-    {% include timeline.html %}
-  </div>
-</section>
 
-<section class="section" id="certifications" aria-labelledby="certifications-title">
-  <div class="wrap">
-    <h2 class="section__title" id="certifications-title">자격증{% if site.data.certifications.education.size > 0 %} · 교육{% endif %}</h2>
-    {% include credentials.html %}
-  </div>
-</section>
+  {% if latest %}
+  {% if latest.description %}{% assign latest_summary = latest.description | escape %}{% else %}{% assign latest_summary = latest.excerpt | strip_html | strip_newlines | truncate: 140 %}{% endif %}
+  <section class="latest" aria-labelledby="latest-title">
+    <h2 class="sec-title" id="latest-title">최신 글</h2>
+    <a class="feature" href="{{ latest.url | relative_url }}">
+      <div class="feature__text">
+        <p class="meta"><span class="meta__cat">{{ latest.category }}</span> · <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%Y.%m.%d" }}</time></p>
+        <h3 class="feature__title">{{ latest.title | escape }}</h3>
+        {% if latest_summary != "" %}<p class="feature__summary">{{ latest_summary }}</p>{% endif %}
+        <span class="feature__more">읽어 보기 →</span>
+      </div>
+      {% include thumb.html post=latest %}
+    </a>
+  </section>
+  {% endif %}
 
-<section class="section section--tint" id="projects" aria-labelledby="projects-title">
-  <div class="wrap">
-    <h2 class="section__title" id="projects-title">프로젝트</h2>
-    <div class="projects">
-      {% for project in site.data.projects %}
-      <article class="project">
-        <h3 class="project__name">{{ project.name }}</h3>
-        <div class="project__body">
-          <p>{{ project.summary }}</p>
-          {% if project.tech %}<p class="project__tech">{{ project.tech | join: ", " }}</p>{% endif %}
-          {% if project.links %}
-          <ul class="link-row">
-            {% for link in project.links %}
-            <li><a class="text-link" href="{{ link.url }}" aria-label="{{ project.name | escape }} {{ link.name | escape }}">{{ link.name }}</a></li>
-            {% endfor %}
-          </ul>
-          {% endif %}
+  <div class="home__body">
+    <section class="posts" id="posts" aria-labelledby="posts-title">
+      <div class="sec-head">
+        <h2 class="sec-title" id="posts-title" data-posts-title>전체 글</h2>
+        <div class="sec-head__side">
+          <span class="sec-head__count" data-posts-count>글 {{ site.posts.size }}개</span>
+          <a class="sec-head__all" href="{{ '/' | relative_url }}#posts" data-show-all>전체 글 보기</a>
         </div>
-        {% if project.image %}
-        <img class="project__image" src="{{ project.image | relative_url }}" alt="{{ project.image_alt | default: project.name | escape }}" loading="lazy">
-        {% endif %}
-      </article>
-      {% endfor %}
-    </div>
+      </div>
+      <ul class="cards" data-posts>
+        {% for post in site.posts %}
+        {% assign cat = site.data.categories | where: "name", post.category | first %}
+        <li data-post data-category="{{ cat.slug }}">
+          <a class="card" href="{{ post.url | relative_url }}">
+            {% if post.description %}{% assign summary = post.description | escape %}{% else %}{% assign summary = post.excerpt | strip_html | strip_newlines | truncate: 90 %}{% endif %}
+            <div class="card__text">
+              <h3 class="card__title">{{ post.title | escape }}</h3>
+              {% if summary != "" %}<p class="card__summary">{{ summary }}</p>{% endif %}
+              <p class="meta"><span class="meta__cat">{{ post.category }}</span> · <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time></p>
+            </div>
+            {% include thumb.html post=post %}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="empty" data-empty hidden>조건에 맞는 글이 없습니다.</p>
+      <nav class="pager" aria-label="페이지" data-pager hidden></nav>
+    </section>
+
+    <aside class="home__side">
+      {% include side-categories.html current="" %}
+
+      <section class="side-box" aria-labelledby="tags-title" data-tag-box hidden>
+        <h2 class="side-box__title" id="tags-title" data-tags-title>전체 태그</h2>
+        <ul class="tag-list" data-tag-list></ul>
+      </section>
+    </aside>
   </div>
-</section>
+</div>
+<script src="{{ '/assets/js/home.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

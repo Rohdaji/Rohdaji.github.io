@@ -1,8 +1,7 @@
 ---
 title: "[WEB] JWT Algorithm Confusion - JOAT 인트라넷 (JWKS 미끼)"
 date: 2026-12-09 10:04:00 +0900
-category: Project
-subcategory: SOTI CTF
+category: 동아리 CTF 문제 제작
 tags: [Web, CTF, JWT, 출제]
 ---
 

@@ -1,8 +1,7 @@
 ---
 title: "[Wazuh] OPNsense에서 차단된 아이피의 요청 탐지"
 date: 2026-12-15 16:18:09 +0900
-category: Project
-subcategory: SOTI 보안 인프라 구축
+category: 동아리 내 보안 인프라 구축
 tags: []
 ---
 

@@ -1,8 +1,7 @@
 ---
 title: "[WEB] EJS SSTI - 스마트 학생증 발급소"
 date: 2026-12-09 10:06:00 +0900
-category: Project
-subcategory: SOTI CTF
+category: 동아리 CTF 문제 제작
 tags: [Web, CTF, SSTI, 출제]
 ---
 

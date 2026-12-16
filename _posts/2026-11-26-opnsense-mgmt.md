@@ -1,8 +1,7 @@
 ---
 title: "[OPNsense] MGMT"
 date: 2026-11-26 17:47:48 +0900
-category: Project
-subcategory: SOTI 보안 인프라 구축
+category: 동아리 내 보안 인프라 구축
 tags: [OPNsense, VLAN, DHCP]
 ---
 
