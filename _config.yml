@@ -35,12 +35,34 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
 
+# 글의 카테고리는 _posts 아래 폴더로 정해집니다. 폴더 이름은 _data/categories.yml의 slug와 같습니다.
+# 카테고리를 새로 만들면 categories.yml과 여기에 함께 추가하고 _posts에 같은 이름의 폴더를 만듭니다.
 defaults:
   - scope:
       path: ""
       type: posts
     values:
       layout: post
+  - scope:
+      path: "_posts/club-infra"
+    values:
+      category: "동아리 내 보안 인프라 구축"
+  - scope:
+      path: "_posts/club-ctf"
+    values:
+      category: "동아리 CTF 문제 제작"
+  - scope:
+      path: "_posts/web"
+    values:
+      category: "WEB"
+  - scope:
+      path: "_posts/security-network"
+    values:
+      category: "보안네트워크"
+  - scope:
+      path: "_posts/review"
+    values:
+      category: "후기"
 
 exclude:
   - README.md

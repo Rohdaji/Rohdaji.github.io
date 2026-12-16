@@ -1,12 +1,12 @@
 ---
 name: blog-format
-description: Rohdaji 블로그 글(_posts/*.md)의 메모를 정리된 마크다운으로 바꿉니다. 사용자가 "이 글 정리해줘", "마크다운 적용해줘", "블로그 형식으로 바꿔줘", "final1처럼 만들어줘"라고 하거나 _posts 글 파일을 가리키며 다듬어 달라고 할 때 사용합니다. 기준 예시는 _posts/2026-12-07-network-security-final1.md 입니다.
+description: Rohdaji 블로그 글(_posts/카테고리/*.md)의 메모를 정리된 마크다운으로 바꿉니다. 사용자가 "이 글 정리해줘", "마크다운 적용해줘", "블로그 형식으로 바꿔줘", "final1처럼 만들어줘"라고 하거나 _posts 글 파일을 가리키며 다듬어 달라고 할 때 사용합니다. 기준 예시는 _posts/security-network/2026-12-07-network-security-final1.md 입니다.
 ---
 
 # 블로그 글 정리 (마크다운 적용)
 
 사용자는 번호를 매긴 메모 형태로 글을 씁니다. 이 스킬은 그 메모를 **내용은 그대로 두고 형식만** 블로그 글답게 바꿉니다.
-기준 예시: `_posts/2026-12-07-network-security-final1.md` (정리 전 원본은 커밋 `3b337df`의 같은 파일). 작업 전에 예시 파일을 먼저 읽고 형식을 맞춥니다.
+기준 예시: `_posts/security-network/2026-12-07-network-security-final1.md` (정리 전 원본은 커밋 `3b337df`의 같은 파일). 작업 전에 예시 파일을 먼저 읽고 형식을 맞춥니다.
 
 ## 절대 바꾸지 않는 것
 
@@ -14,7 +14,7 @@ description: Rohdaji 블로그 글(_posts/*.md)의 메모를 정리된 마크다
 - **내용 범위:** 메모에 없는 설명, 원리, 결과를 지어내지 않습니다. 빠진 단계가 있어 보이면 채우지 말고 알려 줍니다.
 - **사용자가 매긴 번호와 순서:** 단계 번호와 순서를 그대로 따릅니다.
 - **이미지:** 모든 이미지 링크를 같은 순서로 남깁니다. 경로는 바꾸지 않고, 정리 후 이미지 개수가 원본과 같은지 셉니다.
-- **front matter:** `title`, `date`, `category`, `subcategory`는 그대로 둡니다. `tags`가 비어 있으면 글에 나오는 기술 이름으로 2~4개 채웁니다. 예: `[Network, OPNsense]`
+- **front matter:** `title`, `date`는 그대로 둡니다. 카테고리는 폴더로 정해지므로 `category`를 넣지 않습니다. `tags`가 비어 있으면 글에 나오는 기술 이름으로 2~4개 채웁니다. 예: `[Network, OPNsense]`
 
 ## 형식 규칙
 

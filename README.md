@@ -11,7 +11,7 @@ Jekyll로 만든 개인 포트폴리오 겸 기술 블로그입니다.
 | 연혁 | `_data/timeline.yml` |
 | 자격증, 교육 이수 | `_data/certifications.yml` |
 | 프로젝트 | `_data/projects.yml` |
-| 블로그 글 | `_posts/연도-월-일-영문-제목.md` |
+| 블로그 글 | `_posts/카테고리-폴더/연도-월-일-영문-제목.md` |
 | 포인트 컬러 | `assets/css/site.css`의 `--accent` |
 
 포인트 컬러를 바꿀 때는 `assets/images/favicon.svg`의 색도 함께 바꿉니다.
@@ -21,10 +21,12 @@ Jekyll로 만든 개인 포트폴리오 겸 기술 블로그입니다.
 VS Code에서 이 저장소 폴더를 열고 터미널에 입력합니다. `git new`를 처음 쓴다면 아래 [배포](#배포)의 등록 명령을 먼저 실행합니다.
 
 ```sh
-git new 글-주소 "글 제목" 카테고리 하위-카테고리
+git new 글-주소 "글 제목" 카테고리
 ```
 
-글 주소에는 영어 소문자, 숫자, `-`만 씁니다. 카테고리와 하위 카테고리(OPNsense, WEB 등)는 `_data/categories.yml`에 있는 이름을 쓰고, 대소문자는 구분하지 않습니다. 하위 카테고리가 없으면 생략합니다. 새 하위 카테고리나 과목은 `_data/categories.yml`에 먼저 추가합니다. `_posts`에 글 파일이 만들어지고 VS Code에서 열립니다.
+글 주소에는 영어 소문자, 숫자, `-`만 씁니다. 카테고리는 `_data/categories.yml`의 이름(WEB 등)이나 slug(web 등)를 쓰고, 대소문자는 구분하지 않습니다. `_posts/slug` 폴더에 글 파일이 만들어지고 VS Code에서 열립니다.
+
+카테고리는 글이 들어 있는 폴더로 정해지므로 글에 `category:`를 적지 않습니다. 다른 카테고리로 옮기려면 파일을 그 폴더로 옮기면 되고, 글 주소는 바뀌지 않습니다. 새 카테고리는 `_data/categories.yml`과 `_config.yml`의 `defaults`에 함께 추가합니다.
 
 - 글 맨 위의 `tags: []`에 `tags: [OPNsense, VLAN]`처럼 태그를 적습니다.
 - 엔터 한 번은 줄바꿈, 두 번은 새 문단입니다.

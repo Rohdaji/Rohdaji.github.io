@@ -1,6 +1,7 @@
 # 블로그 카테고리. 이 순서대로 홈 오른쪽 카테고리 목록에 나옵니다. ("전체 글"은 자동으로 맨 위에 붙습니다.)
-# 글 맨 위에 category: WEB 처럼 name을 그대로 적습니다.
-# slug는 주소에 쓰이며 영어 소문자, 숫자, -만 씁니다. 예: /?category=web
+# 글은 _posts/slug 폴더에 넣으면 그 카테고리가 됩니다. 예: _posts/web/2026-12-16-xss.md
+# slug는 폴더 이름과 주소에 쓰이며 영어 소문자, 숫자, -만 씁니다. 예: /?category=web
+# 카테고리를 추가하면 _config.yml의 defaults에도 같은 slug와 name을 추가합니다.
 - name: 동아리 내 보안 인프라 구축
   slug: club-infra
   description: SOTI 동아리 보안 인프라를 직접 설계하고 구축한 기록

@@ -19,9 +19,10 @@ fi
 echo "[1/3] 커밋"
 
 # VS Code가 넣은 사진 경로를 사이트와 RSS에서 쓰는 경로로 바꿉니다.
-for post in _posts/*.md; do
-  if grep -q '](\.\./assets/images/' "$post" 2>/dev/null; then
-    sed -i 's|](\.\./assets/images/|](/assets/images/|g' "$post" || stop "사진 경로를 바꾸지 못했습니다: $post"
+# 카테고리 폴더 안의 글은 ../../assets/images/ 로 들어갑니다.
+for post in _posts/*.md _posts/*/*.md; do
+  if grep -qE '\]\((\.\./)+assets/images/' "$post" 2>/dev/null; then
+    sed -i -E 's#\]\((\.\./)+assets/images/#](/assets/images/#g' "$post" || stop "사진 경로를 바꾸지 못했습니다: $post"
   fi
 done
 
