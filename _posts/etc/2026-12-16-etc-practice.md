@@ -1,10 +1,8 @@
 ---
-title: '[HIHI]'
+title: '[ETC] Sveltia CMS로 글 쉽게 쓰고 수정하기'
 post_slug: etc-practice
-date: 2026-12-16 19:42:00 +0900
+date: 2026-12-16 19:46:00 +0900
 tags: []
 ---
 
-# 안녕하세요 글을 처음 써봅니다
-
-![](/assets/images/posts/20261216-194411.png)
+##
