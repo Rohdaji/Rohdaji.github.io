@@ -1,5 +1,5 @@
 ---
-title: "네트워크 보안 실습 3주차"
+title: "[Networt] 네트워크 보안 실습 3주차"
 date: 2026-12-07 15:28:31 +0900
 category: 보안네트워크
 tags: [Network,gns3,Sophos]

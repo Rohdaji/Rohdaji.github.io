@@ -1,5 +1,5 @@
 ---
-title: "네트워크 보안 실습 최종본1"
+title: "[Network] 네트워크 보안 실습 최종본1"
 date: 2026-12-07 15:31:42 +0900
 category: 보안네트워크
 tags: [Network, 3대서버]

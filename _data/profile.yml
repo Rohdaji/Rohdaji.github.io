@@ -2,15 +2,15 @@
 name: 노재을
 nickname: Rohdaji
 # 한 줄 소개. 홈 맨 위 이름 아래에 나옵니다.
-headline: 정보보안 전문가를 꿈꾸며, 직접 만들고 부딪힌 것을 기록합니다.
-school: 우석대학교 재학 중
+headline: 정보보안 전문가를 꿈꾸며, 취업 전 까지 모든 것을 기록해보겠다
+school: 우석대학교 3학년 재학 중
 
 # 프로필 사진. 사진을 assets/images/ 안에 넣고 경로를 적으면 됩니다. 비워 두면 이름 첫 글자 동그라미가 나옵니다.
 # 예: photo: /assets/images/profile.jpg
 photo: /assets/images/profile.png
 
 # 연락처. 비워 두면 화면에 나오지 않습니다.
-email:
+email: @Rohdaji
 
 # 프로필 페이지 "자기소개" 섹션. 항목 하나가 문단 하나입니다.
 about:
