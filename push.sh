@@ -26,6 +26,18 @@ for post in _posts/*.md _posts/*/*.md; do
   fi
 done
 
+# 웹 글쓰기(CMS)는 줄바꿈을 줄 끝 \ 로 저장하기도 하는데, 이 블로그는 엔터만으로 줄이 바뀌어 \가 화면에 보입니다.
+# 코드 블록(``` 또는 ~~~ 안)의 \는 명령어 줄 잇기일 수 있으니 건드리지 않습니다.
+for post in _posts/*.md _posts/*/*.md; do
+  [ -f "$post" ] || continue
+  fixed=$(awk '
+    /^[ \t]*(```|~~~)/ { code = !code; print; next }
+    !code && /(^|[^\\])\\\r?$/ { cr = sub(/\r$/, ""); sub(/\\$/, ""); if (cr) $0 = $0 "\r"; changed = 1 }
+    { print }
+    END { exit !changed }' "$post") || continue
+  printf '%s\n' "$fixed" >"$post" || stop "줄 끝 \\를 지우지 못했습니다: $post"
+done
+
 git add -A || stop "파일을 추가하지 못했습니다."
 
 if git diff --cached --quiet; then

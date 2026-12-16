@@ -21,3 +21,7 @@
 - name: 후기
   slug: review
   description: 교육, 대회, 일상 후기
+
+- name: ETC
+  slug: etc
+  description: 그 밖의 기록

@@ -63,6 +63,10 @@ defaults:
       path: "_posts/review"
     values:
       category: "후기"
+  - scope:
+      path: "_posts/etc"
+    values:
+      category: "ETC"
 
 exclude:
   - README.md
