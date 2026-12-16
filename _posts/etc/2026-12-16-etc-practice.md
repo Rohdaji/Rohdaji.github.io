@@ -36,7 +36,7 @@ CMS는 크게 두 종류가 있다.
 \- 저장 버튼을 눌렀을때 CMS가 대신 파일을 만들고 GUthub에 커밋을 해줌
 \- 서버가 필요 없음
 
-### 3. Sveltia CMS 적용하기
+## 3. Sveltia CMS 적용하기
 
 > Sveltia CMS는 Git 기반이라서 서버가 필요하지않고 , GIthub 토큰으로 바로 로그인 가능
 
