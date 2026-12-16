@@ -1,5 +1,5 @@
 ---
-title: "[Networt] 네트워크 보안 실습 최종본2"
+title: "[Network] 네트워크 보안 실습 최종본2"
 date: 2026-12-07 15:31:55 +0900
 category: 보안네트워크
 tags: [Network,UTM]

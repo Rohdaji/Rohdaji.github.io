@@ -1,5 +1,5 @@
 ---
-title: "[Networt] 네트워크 보안 실습 3-4주차"
+title: "[Network] 네트워크 보안 실습 3-4주차"
 date: 2026-12-07 15:26:54 +0900
 category: 보안네트워크
 tags: [Network,UTM,Sophos]

@@ -46,7 +46,7 @@ permalink: /profile/
           {% endfor %}
           <ul class="intro__meta">
             {% if profile.school %}<li>{{ profile.school }}</li>{% endif %}
-            {% if profile.email %}<li><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>{% endif %}
+            {% if profile.email %}{% assign email_first = profile.email | slice: 0 %}<li>{% if profile.email contains "@" and email_first != "@" %}<a href="mailto:{{ profile.email }}">{{ profile.email }}</a>{% else %}{{ profile.email }}{% endif %}</li>{% endif %}
             {% for link in profile.links %}<li><a href="{{ link.url }}">{{ link.name }}</a></li>{% endfor %}
           </ul>
         </div>

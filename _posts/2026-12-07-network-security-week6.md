@@ -1,5 +1,5 @@
 ---
-title: "[Networt] 네트워크 보안 실습 6주차"
+title: "[Network] 네트워크 보안 실습 6주차"
 date: 2026-12-07 15:28:50 +0900
 category: 보안네트워크
 tags: [Network]
