@@ -18,10 +18,6 @@
   slug: security-network
   description: 네트워크 보안 실습 정리
 
-- name: 후기
-  slug: review
-  description: 교육, 대회, 일상 후기
-
-- name: ETC
+- name: 후기·기타
   slug: etc
-  description: 그 밖의 기록
+  description: 교육, 대회, 일상 후기와 그 밖의 기록

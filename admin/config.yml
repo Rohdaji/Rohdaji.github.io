@@ -72,10 +72,6 @@ collections:
     label: 보안네트워크
     folder: _posts/security-network
   - <<: *post
-    name: review
-    label: 후기
-    folder: _posts/review
-  - <<: *post
     name: etc
-    label: ETC
+    label: 후기·기타
     folder: _posts/etc

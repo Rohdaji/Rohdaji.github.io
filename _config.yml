@@ -60,13 +60,9 @@ defaults:
     values:
       category: "보안네트워크"
   - scope:
-      path: "_posts/review"
-    values:
-      category: "후기"
-  - scope:
       path: "_posts/etc"
     values:
-      category: "ETC"
+      category: "후기·기타"
 
 exclude:
   - README.md
