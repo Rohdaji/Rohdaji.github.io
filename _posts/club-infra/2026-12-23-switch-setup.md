@@ -13,8 +13,6 @@ tags: []
 
 | 포트 | 장비 | 모드 | VLAN |
 
-|---|---|---|---|
-
 | 1 | OPNsense (관리) | access | 99 |
 
 | 2 | OPNsense (트렁크) | trunk | 10, 20, 40, 50 |
@@ -31,10 +29,11 @@ tags: []
 
 | 12–24 | 미사용 | shutdown | 999 |
 
+\<hr>
+
 ### access 포트: VLAN 하나만 쓰는 장비
 
-\`\`\`
-
+```plain
 interface GigabitEthernet0/5
 
  switchport mode access
@@ -42,8 +41,7 @@ interface GigabitEthernet0/5
  switchport access vlan 10
 
  spanning-tree portfast
-
-\`\`\`
+```
 
 ### trunk 포트: 랜선 하나로 여러 VLAN을 쓰는 장비
 
@@ -57,7 +55,6 @@ interface GigabitEthernet0/7
  switchport mode trunk
 
 ```
-
 
 나머지 포트는 위 표에 맞춰 VLAN 번호만 바꿔 같은 방식으로 설정했다.
 
