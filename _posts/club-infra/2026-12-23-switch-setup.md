@@ -7,8 +7,6 @@ tags: []
 
 ## 1. 스위치 VLAN 구성
 
-[스위치 포트 · VLAN 구성](https://claude.ai/assets/images/posts/bc34d912-ac1b-423d-bf8c-2be39cd7ff11.png)
-
 | 포트 | 장비 | 모드 | VLAN |
 | --- | --- | --- | --- |
 | 1 | OPNsense (관리) | access | 99 |
