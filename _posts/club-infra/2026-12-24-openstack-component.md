@@ -1,5 +1,5 @@
 ---
-title: '[OpenStack] 오픈스택 노드별 구성 요소 정리, 컨트롤러 컴퓨트, 스토리지'
+title: '[OpenStack] 오픈스택 노드별 구성 요소 정리, 컨트롤러, 컴퓨트, 스토리지'
 post_slug: openstack-component
 date: 2026-12-24 16:00:00 +0900
 tags: []
