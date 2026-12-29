@@ -43,9 +43,7 @@ Vlan tag : 10 (패킷 뒤에 붙힐 태그 지정 vlan 번호랑 맞추는것이
 만들어둔 VLAN 체크 및 수정 가능
 ![alt text](/assets/images/posts/2026-12-02-opnsense-vlan/image-2.png)
 
-***
-
-**Interface-Rules**
+**Firewall-Rules**
 ping 테스트를 위해 Rule 설정
 interface(rule)(어디서 요청이 들어오는가?) : WANNIC1(내 노트북은 WAN에 위치해 있음)
 WANNIC1 network에서 Vlan10 network로 들어오는 ICMP Protocol을 모두 허용하겠다는 뜻
