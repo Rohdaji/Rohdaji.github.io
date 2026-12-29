@@ -54,7 +54,7 @@ interface GigabitEthernet0/1
 interface GigabitEthernet0/2
  description OPNSENSE-em0-TRUNK
  switchport trunk encapsulation dot1q
- switchport trunk allowed vlan 10,20,40,50
+ switchport trunk allowed vlan 10,20,30,40,50
  switchport mode trunk
 ```
 
