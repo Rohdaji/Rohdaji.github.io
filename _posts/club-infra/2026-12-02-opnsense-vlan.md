@@ -22,9 +22,25 @@ Vlan tag : 10 (패킷 뒤에 붙힐 태그 지정 vlan 번호랑 맞추는것이
 
 ***
 
+**Interface-Assignments**
+
+만들어둔 가상 랜카드를 OPNsense가 쓸 인터페이스로 등록하기
+
+![](/assets/images/posts/20261229-202437.png)
+
+**Device** :  Vlan0.10(연결할 VLAN 장치 선택)
+
+**Block private networks** : 해제(내부망은 사설 IP를 쓰므로 켜면 통신이 차단됨)
+
+**IPv4 Configuration Type** : Static IPv4(게이트웨이는 주소가 바뀌면 안 되므로 고정)
+
+**IPv4 address** : 10.10.10.1/24(Vlan0.10의 게이트웨이 주소)
+
+![](/assets/images/posts/20261229-202454.png)
+
 **Interface-[VLAN10]**
 
-만들어둔 VLAN에 고정 IP를 부여(10.10.10.1 으로,  Wazuh server의 게이트웨이로 사용할것임)
+만들어둔 VLAN 체크 및 수정 가능
 ![alt text](/assets/images/posts/2026-12-02-opnsense-vlan/image-2.png)
 
 ***
