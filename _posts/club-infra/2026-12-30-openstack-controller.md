@@ -1,5 +1,5 @@
 ---
-title: '[OpenStack] Controller Network setting'
+title: '[OpenStack] 구축 0: 컨트롤러 네트워크 설정 (netplan, 공유기, OPNsense)'
 post_slug: openstack-controller
 date: 2026-12-30 18:17:00 +0900
 tags: []
