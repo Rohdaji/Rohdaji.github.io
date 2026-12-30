@@ -33,20 +33,22 @@ sudo nano /etc/netplan/~~~~.yaml
 network:
   version: 2
   ethernets:
-    enp0s31f6:              
+    enp0s31f6:
       dhcp4: false
   vlans:
     vlan20:
-      id: 20                   # 패킷에 붙는 태그
-      link: enp0s31f6          # 이 물리 NIC 위에 만든다
+      id: 20
+      link: enp0s31f6
       addresses: [10.10.20.10/24]
       routes:
-        - to: default          # 다른 대역으로 가는 패킷은 전부
-          via: 10.10.20.1      # OPNsense로 보낸다
+        - to: default
+          via: 10.10.20.1
+      nameservers:
+        addresses: [8.8.8.8]
     vlan30:
       id: 30
       link: enp0s31f6
-      addresses: [10.10.30.10/24]   # 스토리지 직결용
+      addresses: [10.10.30.10/24]
 ```
 
 ### 막혔던 부분 1: 스위치가 VLAN 20, 30이면 netplan도 20, 30으로 나눈다
