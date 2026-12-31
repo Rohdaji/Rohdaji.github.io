@@ -119,7 +119,15 @@ endpoint_id = 복사해둔 엔드포인트 ID
 region_name = RegionOne
 ```
 
-## 7. DB테이블 생성 후 glance 재시작
+## 7. glance 계정 권한 부여
+
+glance 계정에 시스템 전체 읽기 권한을 준다. Keystone에 등록된 용량 제한 정보를 읽을 때 쓴다.
+
+```plain
+openstack role add --user glance --user-domain Default --system all reader
+```
+
+## 8. DB테이블 생성 후 glance 재시작
 
 해당 명령어를 통해 conf 파일 속 설정에 따른 DB테이블을 생성한다. 이후 DB의 테이블을 확인하면 약 20개 정도 테이블이 들어간것을 확인할 수 있다.
 
