@@ -17,7 +17,7 @@ OpenStack 컴포넌트 설치 : Keystone
 
 ### **Keystone 이란?**
 
-[https://docs.openstack.org/keystone/2024.1/install/index-ubuntu.html](https://docs.openstack.org/keystone/2024.1/install/index-ubuntu.html)
+[https://docs.openstack.org/keystone/2024.1/install/keystone-install-rdo.html](https://docs.openstack.org/keystone/2024.1/install/keystone-install-rdo.html)
 
 OpenStack의 인증과 권한을 담당하는 서비스다. 사용자가 로그인하면 신원을 확인하고 토큰을 발급한다. 다른 서비스는 요청이 들어올 때마다 이 토큰이 유효한지 Keystone에 확인한다. 
 
