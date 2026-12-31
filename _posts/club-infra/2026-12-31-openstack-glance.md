@@ -5,7 +5,7 @@ date: 2026-12-31 14:48:00 +0900
 tags: []
 ---
 
-OpenStack 컴포넌트 설치 : Keystone
+OpenStack 컴포넌트 설치 : Glance
 
 ### **Glance란?**
 
