@@ -9,13 +9,11 @@ tags: []
 
 | 항목 | 버전 |
 
-| --- | --- |
-
 | OS | Ubuntu 24.04 LTS |
 
-| OpenStack | 2024.1 (Caracal) |
+| **OpenStack** | **2024.1 (Caracal)** |
 
-OpenStack은 Keystone, Nova, Neutron같은 여러 컴포넌트로 이루어져 있고, 서로 호환되는 버전을 묶어서 하나의 릴리즈로 배포한다. 
+OpenStack은 **Keystone, Nova, Neutron**같은 여러 컴포넌트로 이루어져 있고, 서로 호환되는 버전을 묶어서 하나의 릴리즈로 배포한다. 
 
 이번 구축에서는 2024.1 릴리즈인 Caracal을 사용했다.
 
